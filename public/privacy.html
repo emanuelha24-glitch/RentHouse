@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | {{brandName}}</title>
+  <meta name="description" content="How {{brandName}} collects, uses and protects your personal data.">
+  <link rel="canonical" href="{{siteUrl}}/privacy">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{{header}}}
+<main id="main" class="legal wrap wrap--narrow">
+  <h1>Privacy Policy</h1>
+  <p class="muted">Last updated: {{today}}</p>
+
+  <h2>1. Who is responsible</h2>
+  <p>The data controller is <strong>{{legalName}}</strong>, which manages the short-term rental apartments listed on this website. Contact: {{{contactEmail}}}.</p>
+
+  <h2>2. What we collect and why</h2>
+  <ul>
+    <li><strong>Booking and request data</strong> (name, email, phone, dates, number of guests, your message, price details). Used to handle your reservation. Legal basis: performance of a contract or pre-contract steps (GDPR Art. 6(1)(b)).</li>
+    <li><strong>Enquiries</strong> through the contact form or WhatsApp/email (name, email, message). Used to reply. Legal basis: your request / consent (Art. 6(1)(a)-(b)).</li>
+    <li><strong>Payment data.</strong> Card payments are processed by Stripe. We never receive or store your card number; we only receive confirmation that payment succeeded.</li>
+    <li><strong>Guest identity data at check-in.</strong> Italian public-security law requires accommodation providers to collect and report identity data of guests. Legal basis: legal obligation (Art. 6(1)(c)).</li>
+    <li><strong>Accounting and tax records.</strong> Retained for the period required by Italian law (Art. 6(1)(c)).</li>
+    <li><strong>Server logs</strong> (IP address, time, requested page) kept briefly for security and fault diagnosis. Legal basis: legitimate interest (Art. 6(1)(f)).</li>
+  </ul>
+
+  <h2>3. Cookies and similar technologies</h2>
+  <p>This website does not set advertising or analytics cookies. It stores your cookie-banner choice in your browser's local storage, which is strictly necessary. An optional embedded map (Google Maps or OpenStreetMap) loads only after you allow it; the provider may then receive your IP address and set its own cookies. You can change your choice at any time under “Cookie settings” in the footer.</p>
+
+  <h2>4. Who receives your data</h2>
+  <p>Only service providers needed to run the booking: our hosting provider, Stripe (payments), our email delivery provider, and, where required by law, Italian authorities. We do not sell your data. If a provider is located outside the EU/EEA, transfers rely on adequacy decisions or Standard Contractual Clauses.</p>
+
+  <h2>5. How long we keep it</h2>
+  <p>Booking data is kept for as long as needed to perform the booking and afterwards for the periods required by Italian accounting, tax and public-security rules. Enquiries are deleted when no longer needed to answer you.</p>
+
+  <h2>6. Your rights</h2>
+  <p>You may request access, rectification, erasure, restriction, portability, and object to processing based on legitimate interest, and withdraw consent at any time. Write to {{{contactEmail}}}. You also have the right to complain to the Italian data protection authority, the <a href="https://www.garanteprivacy.it" rel="noopener" target="_blank">Garante per la protezione dei dati personali</a>.</p>
+
+  <h2>7. Security</h2>
+  <p>The site is served over HTTPS, payments are handled by Stripe, and access to booking data is restricted.</p>
+</main>
+{{{footer}}}
+</body>
+</html>

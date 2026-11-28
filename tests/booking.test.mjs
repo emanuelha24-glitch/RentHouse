@@ -1,0 +1,148 @@
+// End-to-end tests against a fake Stripe + fake mail API. Run: npm test
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fdv-'));
+const cfgDir = path.join(tmp, 'config');
+fs.mkdirSync(path.join(cfgDir, 'properties'), { recursive: true });
+const company = JSON.parse(fs.readFileSync(new URL('../config/company.json', import.meta.url)));
+company.contact.email = 'owner@example.com';
+fs.writeFileSync(path.join(cfgDir, 'company.json'), JSON.stringify(company));
+const base = JSON.parse(fs.readFileSync(new URL('../config/properties/florence-duomo-view.json', import.meta.url)));
+base.property.maxGuests = 6;
+base.rates.baseNightly = 200;
+base.rates.cleaningFee = 80;
+base.rates.minNights = 2;
+base.rates.touristTax = { mode: 'onsite', perPersonPerNight: 5, maxNights: 7 };
+base.icalImports = [{ name: 'airbnb', url: 'FEED' }];
+// A second property proves bookings are isolated per property.
+const second = { ...base, slug: 'second-flat', name: 'Second Flat', order: 2, icalImports: [] };
+
+// Fake Stripe + Resend + iCal feed
+const sessions = new Map();
+const fake = http.createServer((req, res) => {
+  let body = '';
+  req.on('data', (c) => (body += c));
+  req.on('end', () => {
+    if (req.url === '/v1/checkout/sessions') {
+      const p = new URLSearchParams(body);
+      const s = { id: `cs_${crypto.randomUUID()}`, url: 'https://checkout.example/pay', amount_total: Number(p.get('line_items[0][price_data][unit_amount]')), currency: p.get('line_items[0][price_data][currency]'), metadata: { ref: p.get('metadata[ref]') } };
+      sessions.set(s.id, s);
+      return res.end(JSON.stringify(s));
+    }
+    if (req.url.endsWith('/expire')) return res.end('{}');
+    if (req.url === '/emails') return res.end('{"id":"x"}');
+    if (req.url === '/feed.ics') return res.end('BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART;VALUE=DATE:20991010\nDTEND;VALUE=DATE:20991013\nUID:a\nEND:VEVENT\nEND:VCALENDAR');
+    res.statusCode = 404; res.end('{}');
+  });
+});
+await new Promise((r) => fake.listen(0, r));
+const F = `http://127.0.0.1:${fake.address().port}`;
+
+base.icalImports[0].url = `${F}/feed.ics`;
+fs.writeFileSync(path.join(cfgDir, 'properties', 'florence-duomo-view.json'), JSON.stringify(base));
+fs.writeFileSync(path.join(cfgDir, 'properties', 'second-flat.json'), JSON.stringify(second));
+
+Object.assign(process.env, {
+  CONFIG_DIR: cfgDir, DATA_DIR: path.join(tmp, 'data'),
+  STRIPE_SECRET_KEY: 'sk_test', STRIPE_WEBHOOK_SECRET: 'whsec_test', STRIPE_API_BASE: F,
+  RESEND_API_KEY: 're_test', RESEND_API_BASE: F, MAIL_FROM: 'a@b.c', ADMIN_TOKEN: 'adm', ICAL_EXPORT_TOKEN: 'tok',
+});
+const { createServer } = await import('../server/index.mjs');
+const { addDays, todayIn } = await import('../server/lib/dates.mjs');
+const server = createServer();
+let U;
+before(async () => { await new Promise((r) => server.listen(0, r)); U = `http://127.0.0.1:${server.address().port}`; });
+after(() => { server.close(); fake.close(); });
+
+const post = (p, body, headers = {}) => fetch(U + p, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
+const P1 = '/api/properties/florence-duomo-view', P2 = '/api/properties/second-flat';
+const d0 = addDays(todayIn(), 30), d3 = addDays(d0, 3);
+const guest = { name: 'Ada Lovelace', email: 'ada@example.com' };
+const signed = (event) => {
+  const raw = JSON.stringify(event), t = Math.floor(Date.now() / 1000);
+  const sig = crypto.createHmac('sha256', 'whsec_test').update(`${t}.${raw}`).digest('hex');
+  return post('/api/stripe/webhook', raw, { 'Stripe-Signature': `t=${t},v1=${sig}` });
+};
+
+test('pages render without unreplaced placeholders', async () => {
+  for (const p of ['/', '/properties/florence-duomo-view', '/properties/second-flat', '/privacy', '/terms']) {
+    const html = await (await fetch(U + p)).text();
+    assert.ok(!/\{\{/.test(html), `placeholders left in ${p}`);
+  }
+});
+
+test('quote is correct', async () => {
+  const r = await post(`${P1}/quote`, { checkIn: d0, checkOut: d3, guests: 4 });
+  const { quote } = await r.json();
+  assert.equal(quote.total, 3 * 20000 + 8000);
+  assert.ok(quote.touristTaxNote);
+});
+
+test('min nights enforced', async () => {
+  const r = await post(`${P1}/quote`, { checkIn: d0, checkOut: addDays(d0, 1), guests: 2 });
+  assert.equal(r.status, 422);
+});
+
+test('no double booking under concurrency, payment confirms, overlap rejected', async () => {
+  const body = { checkIn: d0, checkOut: d3, guests: 2, guest, acceptTerms: true };
+  const results = await Promise.all([1, 2, 3, 4, 5].map((i) => post(`${P1}/reserve`, { ...body, guest: { ...guest, email: `g${i}@x.io` } })));
+  const ok = results.filter((r) => r.status === 200);
+  assert.equal(ok.length, 1, 'exactly one hold wins');
+  const { ref } = await ok[0].json();
+  const s = [...sessions.values()].find((x) => x.metadata.ref === ref);
+  assert.equal(s.amount_total, 68000);
+  const w = await signed({ type: 'checkout.session.completed', data: { object: { ...s, payment_status: 'paid', client_reference_id: ref } } });
+  assert.equal(w.status, 200);
+  const b = await (await fetch(`${U}/api/bookings/${ref}`)).json();
+  assert.equal(b.status, 'confirmed');
+  const overlap = await post(`${P1}/reserve`, { ...body, checkIn: addDays(d0, 2), checkOut: addDays(d0, 5) });
+  assert.equal(overlap.status, 409);
+  const turnover = await post(`${P1}/quote`, { checkIn: d3, checkOut: addDays(d3, 2), guests: 2 });
+  assert.equal(turnover.status, 200, 'same-day turnover allowed');
+});
+
+test('forged webhook rejected', async () => {
+  const r = await post('/api/stripe/webhook', '{}', { 'Stripe-Signature': 't=1,v1=abc' });
+  assert.equal(r.status, 400);
+});
+
+test('iCal import blocks dates and export feed works', async () => {
+  const a = await (await fetch(`${U}${P1}/availability`)).json();
+  assert.ok(a.unavailableNights.includes(d0));
+  const r = await post(`${P1}/quote`, { checkIn: '2099-10-11', checkOut: '2099-10-14', guests: 2 });
+  assert.ok([409, 422].includes(r.status));
+  const feed = await fetch(`${U}/calendar/florence-duomo-view/tok.ics`);
+  assert.equal(feed.status, 200);
+  assert.match(await feed.text(), /Reserved \(direct\)/);
+  assert.equal((await fetch(`${U}/calendar/florence-duomo-view/wrong.ics`)).status, 404);
+});
+
+test('admin requires token', async () => {
+  assert.equal((await fetch(`${U}/api/admin/bookings`)).status, 401);
+  assert.equal((await fetch(`${U}/api/admin/bookings`, { headers: { Authorization: 'Bearer adm' } })).status, 200);
+});
+
+test('properties are isolated and search reports availability per property', async () => {
+  const other = await post(`${P2}/quote`, { checkIn: d0, checkOut: d3, guests: 2 });
+  assert.equal(other.status, 200, 'second property still free on dates booked at the first');
+  const r = await (await fetch(`${U}/api/search?checkIn=${d0}&checkOut=${d3}&guests=2`)).json();
+  const by = Object.fromEntries(r.results.map((x) => [x.slug, x]));
+  assert.equal(by['florence-duomo-view'].available, false);
+  assert.equal(by['second-flat'].available, true);
+  assert.equal(by['second-flat'].total, 68000);
+  assert.equal((await fetch(`${U}/properties/nope`)).status, 404);
+  assert.equal((await fetch(`${U}/api/properties/nope/availability`)).status, 404);
+});
+
+test('daily backup is emailed with an attachment, at most once a day', async () => {
+  const { backupIfDue } = await import('../server/lib/backup.mjs');
+  assert.equal(await backupIfDue(Date.now()), true);
+  assert.equal(await backupIfDue(Date.now() + 1000), false, 'not twice in one day');
+  assert.equal(await backupIfDue(Date.now() + 25 * 3600 * 1000), true);
+});

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{seoTitle}}</title>
+  <meta name="description" content="{{seoDescription}}">
+  <link rel="canonical" href="{{siteUrl}}/">
+  <meta name="theme-color" content="#faf8f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{brandName}}">
+  <meta property="og:title" content="{{seoTitle}}">
+  <meta property="og:description" content="{{seoDescription}}">
+  <meta property="og:url" content="{{siteUrl}}/">
+  {{{ogImage}}}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  {{{heroPreload}}}
+  <script type="application/ld+json">{{{jsonld}}}</script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{{header}}}
+
+<main id="main">
+
+<!-- HERO + SEARCH -->
+<section class="{{heroClass}}" aria-labelledby="hero-title" data-hide-sticky>
+  {{{heroMedia}}}
+  <div class="hero__veil"></div>
+  <div class="wrap hero__in">
+    <img class="home-logo" src="/brand/renthouse-logo-white.png" width="690" height="501" alt="{{brandName}} – {{brandTagline}}">
+    <h1 id="hero-title">Your home in Italy, booked direct</h1>
+    <p class="lead">Choose your apartment, pick your dates and book directly with the people who manage it.</p>
+
+    <form id="search" class="search" role="search" aria-label="Find available apartments">
+      <div class="search__f search__f--p">
+        <span id="prop-label">Property</span>
+        <button type="button" class="prop-btn" id="prop-btn" aria-haspopup="true" aria-expanded="false" aria-controls="prop-panel" aria-describedby="prop-label">
+          <span id="prop-value">All properties</span>
+        </button>
+        <div class="prop-panel" id="prop-panel" hidden>
+          <p class="prop-panel__title">Choose a property</p>
+          <div role="radiogroup" aria-label="Choose a property">{{{propertyOptions}}}</div>
+        </div>
+      </div>
+      <label class="search__f"><span>Check-in</span><input type="date" name="checkIn" required></label>
+      <label class="search__f"><span>Check-out</span><input type="date" name="checkOut" required></label>
+      <label class="search__f search__f--g"><span>Guests</span><select name="guests" data-max="{{maxGuests}}"></select></label>
+      <button type="submit" class="btn btn--gold search__btn">Search availability</button>
+    </form>
+    <ul class="perks" aria-label="Why book direct">
+      <li>No platform service fees</li><li>Secure payment</li><li>Personal assistance</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section class="section" id="properties" aria-labelledby="prop-title" data-hide-sticky>
+  <div class="wrap">
+    <header class="section__head reveal">
+      {{{mark}}}
+      <p class="eyebrow eyebrow--dark">Our properties</p>
+      <h2 id="prop-title">Choose where you stay</h2>
+      <p class="muted search-summary" id="search-summary" aria-live="polite">Select your dates above to see live availability and the total price of your stay.</p>
+      <a class="change-search" href="#search" id="change-search" hidden>Change dates</a>
+    </header>
+    <div class="pgrid" id="pgrid">{{{propertyCards}}}</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section--sand" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <header class="section__head reveal">{{{mark}}}<p class="eyebrow eyebrow--dark">How it works</p><h2 id="how-title">Book in three steps</h2></header>
+    <ol class="steps">
+      <li class="card reveal"><span class="steps__n">1</span><h3>Choose your dates</h3><p>Search with your dates and number of guests to see which apartments are free.</p></li>
+      <li class="card reveal"><span class="steps__n">2</span><h3>Pick your apartment</h3><p>Compare apartments, then check the full price, with nothing hidden, on its page.</p></li>
+      <li class="card reveal"><span class="steps__n">3</span><h3>Book direct</h3><p>Confirm your stay and receive your booking confirmation by email.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- WHY DIRECT -->
+<section class="section" id="why-direct" aria-labelledby="why-title">
+  <div class="wrap">
+    <header class="section__head reveal">{{{mark}}}<p class="eyebrow eyebrow--dark">Why book with {{brandName}}</p><h2 id="why-title">Simple, transparent, personal</h2></header>
+    <ul class="why">
+      <li class="card reveal"><h3>Transparent pricing</h3><p>See the complete price breakdown before you pay. No platform service fee is added at checkout.</p></li>
+      <li class="card reveal"><h3>Talk to your hosts</h3><p>Ask questions and make requests directly with the team that manages your apartment.</p></li>
+      <li class="card reveal"><h3>Secure payment</h3><p>Card payments are handled by Stripe over an encrypted connection. We never see your card details.</p></li>
+      <li class="card reveal"><h3>Live availability</h3><p>Our calendars are the ones we work from, so the dates you book are really yours.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-band" aria-label="Book direct">
+  <div class="wrap cta-band__in">
+    {{{markWhite}}}
+    <p class="script">{{brandTagline}}</p>
+    <h2>Find your dates</h2>
+    <p>Live availability across all our apartments, with the full price up front.</p>
+    <a class="btn btn--gold btn--lg" href="#search">Search availability</a>
+  </div>
+</section>
+
+{{{homeReviews}}}
+
+<!-- FAQ -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap wrap--narrow">
+    <header class="section__head reveal">{{{mark}}}<p class="eyebrow eyebrow--dark">FAQ</p><h2 id="faq-title">Good to know</h2></header>
+    <div class="faq reveal">{{{faq}}}</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section--sand" id="contact" aria-labelledby="contact-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow eyebrow--dark">Contact</p>
+      <h2 id="contact-title">Questions? Ask us directly</h2>
+      <p>Tell us about your trip and we will help you choose the right apartment.</p>
+      <div class="btn-col">{{{contactButtons}}}</div>
+    </div>
+    <form id="contact-form" class="card form reveal" novalidate>
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="100"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label class="field"><span>Message</span><textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+      <label class="field field--hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="consent" required><span>I agree that my details are used to reply to my message, as described in the <a href="/privacy" target="_blank">Privacy Policy</a>.</span></label>
+      <p id="contact-msg" class="msg" role="status" hidden></p>
+      <button type="submit" class="btn btn--dark btn--block">Send message</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+{{{footer}}}
+
+<a class="sticky-cta" href="#search">Search availability</a>
+</body>
+</html>

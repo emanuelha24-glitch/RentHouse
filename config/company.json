@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "name": "Renthouse",
+    "tagline": "Italy Sweet Italy"
+  },
+  "seo": {
+    "title": "Renthouse | Short-term rental apartments in Italy – book direct",
+    "description": "Choose your apartment, pick your dates and book direct with Renthouse. Live availability, transparent prices, secure payment and personal assistance."
+  },
+  "heroImage": null,
+  "contact": {
+    "email": null,
+    "whatsapp": null,
+    "phone": null
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/renthouse.firenze/",
+    "facebook": null
+  },
+  "legal": {
+    "businessName": null,
+    "vatNumber": null,
+    "businessAddress": null
+  },
+  "payment": {
+    "depositPercent": 100
+  }
+}

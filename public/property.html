@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{seoTitle}}</title>
+  <meta name="description" content="{{seoDescription}}">
+  <link rel="canonical" href="{{canonical}}">
+  <meta name="theme-color" content="#faf8f4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{brandName}}">
+  <meta property="og:title" content="{{seoTitle}}">
+  <meta property="og:description" content="{{seoDescription}}">
+  <meta property="og:url" content="{{canonical}}">
+  {{{ogImage}}}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  {{{heroPreload}}}
+  <script type="application/ld+json">{{{jsonld}}}</script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{{header}}}
+
+<main id="main">
+
+<!-- HERO -->
+<section class="{{heroClass}}" aria-labelledby="hero-title" data-hide-sticky>
+  {{{heroMedia}}}
+  <div class="hero__veil"></div>
+  <div class="wrap hero__in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">{{brandName}}</a> <span aria-hidden="true">/</span> <a href="/#properties">Properties</a> <span aria-hidden="true">/</span> <span aria-current="page">{{name}}</span></nav>
+    <p class="eyebrow">{{city}} · by {{brandName}}</p>
+    <h1 id="hero-title">{{name}}</h1>
+    <p class="hero__tag">{{tagline}}</p>
+    <p class="lead">{{lead}}</p>
+    <div class="hero__cta">
+      <a class="btn btn--gold btn--lg" href="#book">Check availability &amp; book direct</a>
+      <a class="btn btn--glass" href="#gallery">View the apartment</a>
+    </div>
+    <ul class="hero__facts" aria-label="At a glance">{{{highlights}}}</ul>
+  </div>
+</section>
+
+<!-- 2. BOOKING -->
+<section class="section section--book" id="book" aria-labelledby="book-title" data-hide-sticky>
+  <div class="wrap">
+    <header class="section__head reveal">
+      {{{mark}}}
+      <p class="eyebrow eyebrow--dark">Book direct</p>
+      <h2 id="book-title">Book {{name}}</h2>
+      <p class="muted">Live availability. Choose your dates, see the full price before you commit, and book with the people who host you.</p>
+    </header>
+
+    <div class="booking" id="booking" data-slug="{{slug}}">
+      <div class="card booking__cal">
+        <div id="calendar" class="calendar" aria-live="polite"><p class="muted">Loading calendar…</p></div>
+        <ul class="legend" aria-hidden="true"><li><i class="dot dot--free"></i>Available</li><li><i class="dot dot--sel"></i>Selected</li><li><i class="dot dot--busy"></i>Unavailable</li></ul>
+        <p id="hint" class="hint" role="status"></p>
+      </div>
+
+      <aside class="card panel" aria-label="Your stay">
+        <h3 class="panel__title">Your stay</h3>
+        <div class="dates">
+          <div class="dates__cell"><span class="label">Check-in</span><output id="out-in">Select a date</output></div>
+          <div class="dates__cell"><span class="label">Check-out</span><output id="out-out">Select a date</output></div>
+        </div>
+        <div class="guests">
+          <span class="label" id="guests-label">Guests</span>
+          <div class="stepper" role="group" aria-labelledby="guests-label">
+            <button type="button" id="g-minus" aria-label="Fewer guests">−</button>
+            <output id="g-val" aria-live="polite">2</output>
+            <button type="button" id="g-plus" aria-label="More guests">+</button>
+          </div>
+        </div>
+
+        <div id="quote" class="quote" aria-live="polite"></div>
+
+        <form id="guest-form" class="form" novalidate>
+          <fieldset id="guest-fields" disabled>
+            <legend class="sr">Guest details</legend>
+            <label class="field"><span>Full name</span><input name="name" autocomplete="name" required maxlength="100"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label class="field"><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <label class="field"><span>Message <small>(optional)</small></span><textarea name="message" rows="2" maxlength="1000"></textarea></label>
+            <label class="field field--hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <label class="check"><input type="checkbox" name="terms" required><span>I accept the <a href="/terms" target="_blank">Terms &amp; Conditions</a> and have read the <a href="/privacy" target="_blank">Privacy Policy</a>.</span></label>
+          </fieldset>
+          <p id="msg" class="msg" role="alert" hidden></p>
+          <button type="submit" id="cta" class="btn btn--gold btn--block" disabled>Select your dates</button>
+        </form>
+        <p class="fine" id="policy"></p>
+        <p class="fine" id="wa-line" hidden>Prefer to talk first? <a id="wa-link" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+      </aside>
+    </div>
+
+    <div id="confirmation" class="card confirmation" tabindex="-1" hidden></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section--sand" id="apartment" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow eyebrow--dark">The apartment</p>
+      <h2 id="about-title">About {{name}}</h2>
+      {{{description}}}
+      {{{bedrooms}}}
+      {{{registration}}}
+      <a class="btn btn--dark" href="#book">Check your dates</a>
+    </div>
+    <ul class="amenities reveal" aria-label="Amenities and facilities">{{{amenities}}}</ul>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <header class="section__head reveal"><p class="eyebrow eyebrow--dark">Gallery</p><h2 id="gallery-title">Take a look inside</h2></header>
+    {{{gallery}}}
+  </div>
+</section>
+
+<dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+  <button type="button" class="lb-btn lb-close" aria-label="Close">×</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+</dialog>
+
+<!-- LOCATION -->
+<section class="section section--sand" id="location" aria-labelledby="loc-title">
+  <div class="wrap">
+    <header class="section__head reveal"><p class="eyebrow eyebrow--dark">Location</p><h2 id="loc-title">{{locationTitle}}</h2>
+      <p class="muted">{{addressLine}}</p></header>
+    <div class="split split--loc">
+      <div class="map card reveal" id="map" data-src="{{mapSrc}}">
+        <div class="map__ph">
+          <p class="serif">Interactive map</p>
+          <p class="muted">Loading the map contacts a third-party provider, so we ask first.</p>
+          <button type="button" class="btn btn--dark" id="load-map">Load map</button>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="serif">Walking distances</h3>
+        <ul class="nearby">{{{nearby}}}</ul>
+        <p class="fine">Approximate walking times from the apartment.</p>
+        <div class="btn-row">
+          <a class="btn btn--dark" href="{{directionsLink}}" target="_blank" rel="noopener">Walking directions</a>
+          <a class="btn btn--ghost" href="{{mapsLink}}" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-label="Book direct">
+  <div class="wrap cta-band__in">
+    {{{markWhite}}}
+    <p class="script">{{brandTagline}}</p>
+    <h2>Book {{name}} direct</h2>
+    <p>Live availability, the full price up front, and no platform service fee.</p>
+    <a class="btn btn--gold btn--lg" href="#book">Check your dates</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section section--sand" id="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <header class="section__head reveal"><p class="eyebrow eyebrow--dark">Guest reviews</p><h2 id="rev-title">What our guests say</h2></header>
+    {{{reviews}}}
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap wrap--narrow">
+    <header class="section__head reveal"><p class="eyebrow eyebrow--dark">FAQ</p><h2 id="faq-title">Good to know</h2></header>
+    <div class="faq reveal">{{{faq}}}</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section--sand" id="contact" aria-labelledby="contact-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow eyebrow--dark">Contact</p>
+      <h2 id="contact-title">Questions? Ask us directly</h2>
+      <p>Ask us anything about {{name}} and we will reply personally.</p>
+      <div class="btn-col">{{{contactButtons}}}</div>
+    </div>
+    <form id="contact-form" class="card form reveal" novalidate>
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="100"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label class="field"><span>Message</span><textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+      <label class="field field--hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="property" value="{{slug}}">
+      <label class="check"><input type="checkbox" name="consent" required><span>I agree that my details are used to reply to my message, as described in the <a href="/privacy" target="_blank">Privacy Policy</a>.</span></label>
+      <p id="contact-msg" class="msg" role="status" hidden></p>
+      <button type="submit" class="btn btn--dark btn--block">Send message</button>
+    </form>
+  </div>
+</section>
+
+{{{otherProperties}}}
+
+</main>
+
+{{{footer}}}
+
+<a class="sticky-cta" href="#book">Book Direct</a>
+</body>
+</html>
