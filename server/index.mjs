@@ -10,6 +10,9 @@ import { startBackups } from './lib/backup.mjs';
 import { routes, limited, bookingMode } from './api.mjs';
 import { renderPage, robotsTxt, sitemapXml } from './render.mjs';
 import { properties, getProperty } from './lib/config.mjs';
+
+// Shown on /healthz so you can confirm which version is live after an update.
+const APP_VERSION = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 import crypto from 'node:crypto';
 
 // ---- coming-soon mode ----
@@ -136,7 +139,7 @@ export function createServer() {
       if (prop && getProperty(prop[1])) return html(renderPage('property.html', 'property', getProperty(prop[1])));
       if (pathname === '/robots.txt') return send(req, res, 200, robotsTxt(), MIME['.txt']);
       if (pathname === '/sitemap.xml') return send(req, res, 200, sitemapXml(env.comingSoon), 'application/xml; charset=utf-8');
-      if (pathname === '/healthz') return send(req, res, 200, JSON.stringify({ ok: true, properties: properties.map((p) => ({ slug: p.slug, mode: bookingMode(p) })) }), 'application/json');
+      if (pathname === '/healthz') return send(req, res, 200, JSON.stringify({ ok: true, version: APP_VERSION, properties: properties.map((p) => ({ slug: p.slug, mode: bookingMode(p) })) }), 'application/json');
 
       // ---- iCal feed for Airbnb / Booking.com / channel managers ----
       // /calendar/<property-slug>/<ICAL_EXPORT_TOKEN>.ics
