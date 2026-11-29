@@ -2,6 +2,7 @@
 // availability and the total price, linking straight to booking with the dates pre-selected.
 import { $, $$, api, money } from './util.js';
 import { addDays, shortDate } from './calendar.js';
+import { enhanceDates } from './date-popover.js';
 
 const REASONS = {
   unavailable: 'Not available for these dates',
@@ -33,6 +34,9 @@ export function initSearch() {
     checkOut.min = addDays(checkIn.value, 1);
     if (!checkOut.value || checkOut.value <= checkIn.value) checkOut.value = addDays(checkIn.value, 3);
   });
+
+  // Desktop: the site's own two-month calendar instead of the browser's date picker.
+  const dates = enhanceDates(form, { checkIn, checkOut, today });
 
   // ---- Property picker ----
   const pField = $('.search__f--p', form), pBtn = $('#prop-btn'), pPanel = $('#prop-panel'), pValue = $('#prop-value');
@@ -137,6 +141,7 @@ export function initSearch() {
   if (q.get('checkIn') && q.get('checkOut')) {
     checkIn.value = q.get('checkIn');
     checkOut.value = q.get('checkOut');
+    dates.sync();
     if (q.get('guests')) guests.value = q.get('guests');
     run({ scroll: false });
   }
