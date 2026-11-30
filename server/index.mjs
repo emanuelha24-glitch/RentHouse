@@ -82,9 +82,17 @@ function serveStatic(req, res, pathname) {
   if (!stat.isFile()) return false;
   const key = `${file}:${stat.mtimeMs}`;
   if (!fileCache.has(key)) fileCache.set(key, fs.readFileSync(file));
-  const long = rel.startsWith('images' + path.sep);
-  send(req, res, 200, fileCache.get(key), MIME[ext] || 'application/octet-stream',
-    { 'Cache-Control': long ? 'public, max-age=604800' : 'public, max-age=3600, must-revalidate' });
+  // Scripts and styles: browsers must re-check every time (cheap 304 via ETag), so updates appear at once.
+  // Images rarely change and are cached for a week.
+  const etag = `"${stat.size.toString(36)}-${Math.floor(stat.mtimeMs).toString(36)}"`;
+  const long = rel.startsWith('images' + path.sep) || rel.startsWith('brand' + path.sep);
+  const headers = { 'Cache-Control': long ? 'public, max-age=604800' : 'no-cache', ETag: etag };
+  if (req.headers['if-none-match'] === etag) {
+    res.writeHead(304, { ...SECURITY_HEADERS, ...headers });
+    res.end();
+    return true;
+  }
+  send(req, res, 200, fileCache.get(key), MIME[ext] || 'application/octet-stream', headers);
   return true;
 }
 
