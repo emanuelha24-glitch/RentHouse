@@ -165,6 +165,70 @@ const homeFaq = () => faqHtml([
   ['Where can I find check-in times, parking and house rules?', 'Each apartment has its own page with its facilities, location and frequently asked questions.'],
 ]);
 
+
+// ---------- photo gallery: preview on the page + full "photo tour" grouped by area ----------
+const slug = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other';
+
+/** Groups photos by their "area" (e.g. "Kitchen"), in the order of c.photoAreas, then first appearance. */
+function photoAreas(c, images) {
+  const order = (c.photoAreas || []).map(String);
+  const groups = new Map();
+  for (const name of order) groups.set(name, []);
+  for (const i of images) {
+    const name = i.area || 'Other';
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(i);
+  }
+  return [...groups].filter(([, list]) => list.length).map(([name, list]) => ({ id: slug(name), name, list }));
+}
+
+const photoBtn = (i, n, cls, sizes) => `<button type="button" class="${cls}" data-full="/images/${esc(i.file)}" data-alt="${esc(i.alt || '')}" data-caption="${esc([i.area, i.caption].filter(Boolean).join(' · '))}" aria-label="Open photo ${n + 1}: ${esc(i.caption || i.alt || '')}">${imgTag(i, { sizes })}</button>`;
+
+function galleryPreview(c, images) {
+  if (!images.length) return '<p class="center muted">Photography of the apartment is coming soon.</p>';
+  const few = images.length < 3;
+  const shown = images.slice(0, 5);
+  const grid = `<div class="gallery${few ? ' gallery--few' : ''}" id="gallery-grid" data-photo-group>${shown.map((i, n) =>
+    photoBtn(i, n, `g-item${n === 0 && !few ? ' g-item--wide' : ''}`, few ? '(min-width: 720px) 460px, 100vw' : '(min-width: 720px) 50vw, 100vw')).join('')}</div>`;
+  const areas = photoAreas(c, images);
+  const button = `<p class="center gallery__more"><button type="button" class="btn btn--ghost" data-open-tour>
+      <svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      View all photos <span class="muted">(${images.length} · ${areas.length} area${areas.length > 1 ? 's' : ''})</span></button></p>`;
+  const note = images.length < 5 ? '<p class="center muted gallery__note">More photos of the apartment are coming soon.</p>' : '';
+  return grid + button + note;
+}
+
+function photoTour(c, images) {
+  if (!images.length) return '';
+  const areas = photoAreas(c, images);
+  const chips = (active) => `<nav class="tour__chips" aria-label="Areas">${areas.map((a) =>
+    `<button type="button" class="tour__chip${a.id === active ? ' is-active' : ''}" data-area="${a.id}"${a.id === active ? ' aria-current="true"' : ''}>${esc(a.name)}</button>`).join('')}</nav>`;
+  const tiles = areas.map((a) => `<button type="button" class="tour__tile" data-area="${a.id}">
+      <span class="tour__tile-img">${imgTag(a.list[0], { sizes: '(min-width: 720px) 300px, 50vw' })}</span>
+      <strong>${esc(a.name)}</strong><small>${a.list.length} photo${a.list.length > 1 ? 's' : ''}</small></button>`).join('');
+  const sections = areas.map((a) => `<section class="tour__area" data-view="area" data-area-id="${a.id}" aria-labelledby="tour-${a.id}" hidden>
+      ${chips(a.id)}
+      <h2 id="tour-${a.id}">${esc(a.name)}</h2>
+      <p class="muted">${a.list.length} photo${a.list.length > 1 ? 's' : ''}</p>
+      <div class="tour__grid" data-photo-group>${a.list.map((i, n) => photoBtn(i, n, `tour__photo${n === 0 ? ' tour__photo--wide' : ''}`, '(min-width: 720px) 50vw, 100vw')).join('')}</div>
+    </section>`).join('');
+  return `<dialog id="tour" class="tour" aria-labelledby="tour-title">
+    <div class="tour__bar">
+      <button type="button" class="tour__back" data-tour-back hidden>‹ All areas</button>
+      <p id="tour-title" class="tour__title">${esc(c.name)} · Photo tour</p>
+      <button type="button" class="tour__close" data-tour-close aria-label="Close photo tour">×</button>
+    </div>
+    <div class="tour__body">
+      <section class="tour__overview" data-view="overview">
+        <h2>Explore the apartment</h2>
+        <p class="muted">Choose an area to see its photos.</p>
+        <div class="tour__tiles">${tiles}</div>
+      </section>
+      ${sections}
+    </div>
+  </dialog>`;
+}
+
 // ---------- property page components ----------
 const propertyParts = (c) => {
   const p = c.property || {};
@@ -183,12 +247,8 @@ const propertyParts = (c) => {
     amenities: (c.amenities || []).map((a) => `<li class="amenity">${icon(a.icon)}<span><strong>${esc(a.title)}</strong>${a.sub ? `<small>${esc(a.sub)}</small>` : ''}</span></li>`).join(''),
     bedrooms: p.bedroomDetails?.length ? `<ul class="bedrooms">${p.bedroomDetails.map((b) => `<li><strong>${esc(b.name)}</strong> ${esc(b.beds)}</li>`).join('')}</ul>` : '',
     registration: [c.legal?.cin && `CIN ${c.legal.cin}`, c.legal?.cir && `CIR ${c.legal.cir}`].filter(Boolean).map((t) => `<p class="fine">${esc(t)}</p>`).join(''),
-    gallery: images.length
-      ? `<div class="gallery${images.length < 3 ? ' gallery--few' : ''}" id="gallery-grid">${images.map((i, n) => `
-        <button type="button" class="g-item${n === 0 && images.length >= 3 ? ' g-item--wide' : ''}" data-full="/images/${esc(i.file)}" data-alt="${esc(i.alt || '')}" data-caption="${esc(i.caption || '')}" aria-label="Open photo ${n + 1}: ${esc(i.caption || i.alt || '')}">
-          ${imgTag(i, { sizes: images.length < 3 ? '(min-width: 720px) 460px, 100vw' : '(min-width: 720px) 50vw, 100vw' })}
-        </button>`).join('')}</div>${images.length < 5 ? '<p class="center muted gallery__note">More photos of the apartment are coming soon.</p>' : ''}`
-      : '<p class="center muted">Photography of the apartment is coming soon.</p>',
+    gallery: galleryPreview(c, images),
+    photoTour: photoTour(c, images),
     nearby: (c.nearby || []).map((n) => `<li><span class="nb__name">${esc(n.name)}${n.note ? `<small>${esc(n.note)}</small>` : ''}</span><span class="nb__time">${esc(n.minutes)} min</span></li>`).join(''),
     reviews: c.reviews?.length ? reviewCards(c.reviews) : `<div class="reviews-empty card"><p class="serif">Guest reviews will appear here.</p>
       <p class="muted">We only publish genuine reviews from guests who stayed with us. Have a question before you book? We are happy to answer it directly.</p>

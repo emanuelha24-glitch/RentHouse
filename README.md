@@ -101,3 +101,9 @@ Once email is set up (Resend), the server emails `OWNER_EMAIL` a full copy of al
 3. Node.js 22, start command `npm start`.
 4. Environment variables: `DATA_DIR` = a folder OUTSIDE the app (e.g. `/home/<user>/renthouse-data`), `SITE_URL`, `TRUST_PROXY=1`, `ADMIN_TOKEN`, `ICAL_EXPORT_TOKEN`, `COMING_SOON=1`, `PREVIEW_KEY`, and later the Stripe and Resend keys.
 5. Keep the site awake: a free uptime monitor (e.g. HetrixTools) checking `https://www.yourdomain.it/healthz` every 1–5 minutes.
+
+## Photo tour (photos grouped by area)
+
+Each photo in a property's `images` list can have an `"area"`, e.g. `"Kitchen"`, `"Bedroom 1"`, `"Terrace & Duomo view"`.
+The gallery shows the first photos plus a **View all photos** button that opens the photo tour: one tile per area, then the photos of the chosen area.
+The order of areas follows `photoAreas` in the property file; areas without photos are hidden automatically.

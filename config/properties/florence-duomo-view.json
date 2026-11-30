@@ -51,8 +51,20 @@
       "height": 1448,
       "alt": "Warmly lit hallway with framed Florence prints, a floating console with white flowers, an olive tree and a jute runner",
       "caption": "The entrance hallway",
-      "hero": true
+      "hero": true,
+      "area": "Entrance & hallway"
     }
+  ],
+  "photoAreas": [
+    "Living room",
+    "Kitchen",
+    "Bedroom 1",
+    "Bedroom 2",
+    "Bedroom 3",
+    "Bathroom",
+    "Terrace & Duomo view",
+    "Entrance & hallway",
+    "Laundry"
   ],
   "nearby": [
     {
