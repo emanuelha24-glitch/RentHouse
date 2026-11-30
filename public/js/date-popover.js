@@ -50,6 +50,7 @@ export function enhanceDates(form, { checkIn, checkOut, today }) {
   let closeTimer = null;
 
   const picker = new DateRangePicker($('.date-pop__cal', pop), {
+    months: 1,
     onChange: ({ checkIn: ci, checkOut: co }) => {
       checkIn.value = ci || '';
       checkOut.value = co || '';

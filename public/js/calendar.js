@@ -16,7 +16,8 @@ const monthStart = (s) => `${s.slice(0, 7)}-01`;
 const addMonths = (s, n) => { const d = new Date(utc(monthStart(s))); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); };
 
 export class DateRangePicker {
-  constructor(root, { onChange, onHint }) {
+  constructor(root, { onChange, onHint, months = 0 }) {
+    this.months = months; // 0 = automatic (1 on phones, 2 on wider screens)
     this.root = root;
     this.onChange = onChange;
     this.onHint = onHint || (() => {});
@@ -129,7 +130,7 @@ export class DateRangePicker {
     this.render();
   }
 
-  _monthsShown() { return window.matchMedia('(min-width: 720px)').matches ? 2 : 1; }
+  _monthsShown() { return this.months || (window.matchMedia('(min-width: 720px)').matches ? 2 : 1); }
 
   _monthHTML(first) {
     const [y, m] = first.split('-').map(Number);
