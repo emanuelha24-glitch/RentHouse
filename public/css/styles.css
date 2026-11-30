@@ -485,3 +485,5 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
   .tour__grid:has(> :only-child) { grid-template-columns: minmax(0, 560px); justify-content: center; }
   .tour__grid > :only-child { grid-column: auto; aspect-ratio: 3 / 4; }
 }
+.is-placeholder img { object-position: 50% 63%; }
+.tour__photo.is-placeholder { cursor: default; }

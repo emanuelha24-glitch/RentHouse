@@ -53,6 +53,76 @@
       "caption": "The entrance hallway",
       "hero": true,
       "area": "Entrance & hallway"
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Living room: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Living room",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Kitchen: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Kitchen",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 1: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 1",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 2: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 2",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 3: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 3",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bathroom: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bathroom",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Terrace & Duomo view: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Terrace & Duomo view",
+      "placeholder": true
     }
   ],
   "photoAreas": [
@@ -63,8 +133,7 @@
     "Bedroom 3",
     "Bathroom",
     "Terrace & Duomo view",
-    "Entrance & hallway",
-    "Laundry"
+    "Entrance & hallway"
   ],
   "nearby": [
     {
