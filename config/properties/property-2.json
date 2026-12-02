@@ -1,0 +1,220 @@
+{
+  "slug": "property-2",
+  "order": 2,
+  "city": "Florence",
+  "summary": "Entire 3-bedroom apartment with a private terrace and Duomo view, a 10-minute walk from the Duomo.",
+  "name": "Property 2",
+  "tagline": "Your own terrace, with the Duomo in view.",
+  "address": {
+    "street": "Via Giuseppe Giusti 17",
+    "postalCode": null,
+    "city": "Florence",
+    "region": "Tuscany",
+    "country": "IT"
+  },
+  "coordinates": null,
+  "property": {
+    "bedrooms": 3,
+    "bathrooms": 1,
+    "maxGuests": null,
+    "walkToDuomoMinutes": 10,
+    "bedroomDetails": []
+  },
+  "rates": {
+    "currency": "EUR",
+    "baseNightly": null,
+    "minNights": 1,
+    "maxNights": 30,
+    "cleaningFee": null,
+    "seasonal": [],
+    "touristTax": {
+      "mode": null,
+      "perPersonPerNight": null,
+      "maxNights": null
+    },
+    "bookingWindowDays": 540,
+    "leadDays": 0
+  },
+  "policies": {
+    "checkIn": null,
+    "checkOut": null,
+    "parking": null,
+    "cancellation": null,
+    "houseRules": null
+  },
+  "images": [
+    {
+      "file": "hallway.webp",
+      "small": "hallway-600.webp",
+      "og": "hallway.jpg",
+      "width": 1086,
+      "height": 1448,
+      "alt": "Warmly lit hallway with framed Florence prints, a floating console with white flowers, an olive tree and a jute runner",
+      "caption": "The entrance hallway",
+      "hero": true,
+      "area": "Entrance & hallway"
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Living room: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Living room",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Kitchen: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Kitchen",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 1: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 1",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 2: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 2",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 3: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 3",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bathroom: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bathroom",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Terrace & Duomo view: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Terrace & Duomo view",
+      "placeholder": true
+    }
+  ],
+  "photoAreas": [
+    "Living room",
+    "Kitchen",
+    "Bedroom 1",
+    "Bedroom 2",
+    "Bedroom 3",
+    "Bathroom",
+    "Terrace & Duomo view",
+    "Entrance & hallway"
+  ],
+  "nearby": [
+    {
+      "name": "Piazza del Duomo & Cathedral",
+      "minutes": 10,
+      "note": "Provided by the host"
+    },
+    {
+      "name": "Galleria dell'Accademia (David)",
+      "minutes": 10,
+      "note": "Approx., 0.9 km"
+    },
+    {
+      "name": "Great Synagogue of Florence",
+      "minutes": 5,
+      "note": "Approx., 0.5 km"
+    },
+    {
+      "name": "Piazza della Signoria",
+      "minutes": 15,
+      "note": "Approx., 1.3 km"
+    }
+  ],
+  "lead": "An entire three-bedroom apartment, yours alone. Step onto your private terrace for the Duomo view, then walk to the heart of Florence in about 10 minutes.",
+  "highlights": [
+    "3 bedrooms",
+    "Entire apartment",
+    "Private terrace",
+    "10 min to the Duomo"
+  ],
+  "description": [
+    "Property 2 is an entire apartment rented to a single group at a time, so the space and the terrace are yours alone. Three bedrooms and a fully equipped kitchen make it easy to settle in, whether you are here for a long weekend or a longer stay, with a washing machine and dryer for the practical side of travel.",
+    "Step out onto the private terrace for a view of the Duomo, then walk into the centre in about 10 minutes and come home to a quiet street."
+  ],
+  "amenities": [
+    {
+      "icon": "terrace",
+      "title": "Private terrace",
+      "sub": "With a view of the Duomo"
+    },
+    {
+      "icon": "key",
+      "title": "Entire apartment",
+      "sub": "Rented to one group only"
+    },
+    {
+      "icon": "bed",
+      "title": "3 bedrooms",
+      "sub": "Space for your whole group"
+    },
+    {
+      "icon": "bath",
+      "title": "1 bathroom"
+    },
+    {
+      "icon": "kitchen",
+      "title": "Fully equipped kitchen"
+    },
+    {
+      "icon": "wash",
+      "title": "Washing machine"
+    },
+    {
+      "icon": "dryer",
+      "title": "Dryer"
+    },
+    {
+      "icon": "quiet",
+      "title": "Quiet, central location",
+      "sub": "Walkable to the main sights and museums"
+    }
+  ],
+  "locationTitle": "Quiet, central, on foot to everything",
+  "seo": {
+    "title": "Property 2 | Renthouse",
+    "description": "Book direct: an entire 3-bedroom Florence apartment with a private terrace and Duomo view, a 10-minute walk from the Duomo. Live availability, transparent pricing, secure payment."
+  },
+  "legal": {
+    "cin": null,
+    "cir": null
+  },
+  "icalImports": [],
+  "reviews": []
+}
