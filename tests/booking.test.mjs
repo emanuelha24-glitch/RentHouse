@@ -12,6 +12,12 @@ const cfgDir = path.join(tmp, 'config');
 fs.mkdirSync(path.join(cfgDir, 'properties'), { recursive: true });
 const company = JSON.parse(fs.readFileSync(new URL('../config/company.json', import.meta.url)));
 company.contact.email = 'owner@example.com';
+company.discounts = [
+  { code: 'TEST10', percent: 10, minNights: 3 },
+  { code: 'FIFTY', amount: 50 },
+  { code: 'OLD', percent: 20, validUntil: '2020-01-01' },
+  { code: 'ONLYSECOND', percent: 5, properties: ['second-flat'] },
+];
 fs.writeFileSync(path.join(cfgDir, 'company.json'), JSON.stringify(company));
 const base = JSON.parse(fs.readFileSync(new URL('../config/properties/florence-duomo-view.json', import.meta.url)));
 base.property.maxGuests = 6;
@@ -145,4 +151,27 @@ test('daily backup is emailed with an attachment, at most once a day', async () 
   assert.equal(await backupIfDue(Date.now()), true);
   assert.equal(await backupIfDue(Date.now() + 1000), false, 'not twice in one day');
   assert.equal(await backupIfDue(Date.now() + 25 * 3600 * 1000), true);
+});
+
+test('discount codes: applied to nightly rate only, validated on the server, charged correctly', async () => {
+  const start = addDays(d0, 40), end = addDays(start, 3);
+  const q = async (code, ci = start, co = end, P = P2) => (await post(`${P}/quote`, { checkIn: ci, checkOut: co, guests: 2, code })).json();
+  const ok = await q('test10');
+  assert.equal(ok.code.applied, true);
+  assert.equal(ok.quote.discount.amount, 6000, '10% of 3 x 200');
+  assert.equal(ok.quote.total, 60000 - 6000 + 8000, 'cleaning fee not discounted');
+  assert.equal((await q('FIFTY')).quote.total, 60000 - 5000 + 8000);
+  const bad = await q('NOPE');
+  assert.equal(bad.code.error, 'invalid_code');
+  assert.equal(bad.quote.total, 68000, 'full price when code is invalid');
+  assert.equal((await q('OLD')).code.error, 'code_expired');
+  assert.equal((await q('TEST10', start, addDays(start, 2))).code.error, 'code_min_nights');
+  assert.equal((await q('ONLYSECOND', addDays(d0, 50), addDays(d0, 53), P1)).code.error, 'code_not_for_property');
+  const r = await post(`${P2}/reserve`, { checkIn: start, checkOut: end, guests: 2, guest: { name: 'Code User', email: 'code@x.io' }, acceptTerms: true, code: 'TEST10' });
+  assert.equal(r.status, 200);
+  const { ref } = await r.json();
+  const s2 = [...sessions.values()].find((x) => x.metadata.ref === ref);
+  assert.equal(s2.amount_total, 62000, 'Stripe charged the discounted total');
+  const rejected = await post(`${P2}/reserve`, { checkIn: addDays(end, 5), checkOut: addDays(end, 8), guests: 2, guest: { name: 'Code User', email: 'code2@x.io' }, acceptTerms: true, code: 'NOPE' });
+  assert.equal(rejected.status, 422);
 });

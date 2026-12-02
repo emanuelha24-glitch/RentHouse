@@ -24,5 +24,6 @@
   },
   "payment": {
     "depositPercent": 100
-  }
+  },
+  "discounts": []
 }

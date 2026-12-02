@@ -487,3 +487,19 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 }
 .is-placeholder img { object-position: 50% 63%; }
 .tour__photo.is-placeholder { cursor: default; }
+
+/* ===== Discount code ===== */
+.promo { margin: 0 0 14px; }
+.promo__toggle { font-size: .9rem; color: var(--gold-d); font-weight: 600; }
+.promo__box { display: flex; gap: 8px; margin-top: 10px; }
+.promo__box[hidden] { display: none; }
+.promo__box input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.promo__box input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.promo__box .btn { flex: none; min-height: 46px; border-radius: 10px; }
+.promo__applied { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 10px 14px; border-radius: 10px; background: #eaf3ed; color: var(--ok); font-weight: 600; font-size: .92rem; }
+.promo__applied[hidden] { display: none; }
+.promo__applied .linklike { color: var(--muted); font-weight: 500; font-size: .85rem; }
+.promo__msg { margin: 8px 0 0; font-size: .85rem; color: var(--danger); }
+.promo__msg.is-ok { color: var(--ok); }
+.quote__row--discount { color: var(--ok); font-weight: 600; }
+.quote__row--discount small { color: var(--ok); opacity: .85; font-weight: 500; }

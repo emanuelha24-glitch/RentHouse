@@ -38,7 +38,7 @@ export function validateStay(cfg, { checkIn, checkOut, guests }, today = todayIn
   return null;
 }
 
-export function buildQuote(cfg, { checkIn, checkOut, guests }) {
+export function buildQuote(cfg, { checkIn, checkOut, guests }, discount = null) {
   const r = cfg.rates;
   const nights = diffDays(checkIn, checkOut);
   const byRate = new Map();
@@ -47,6 +47,19 @@ export function buildQuote(cfg, { checkIn, checkOut, guests }) {
     byRate.set(rate, (byRate.get(rate) || 0) + 1);
   }
   const lines = [...byRate].map(([unit, qty]) => ({ key: 'stay', qty, unit, amount: unit * qty }));
+
+  // Discount codes apply to the nightly rate only (not cleaning fee or tourist tax).
+  let applied = null;
+  if (discount) {
+    const stayTotal = lines.reduce((sum, l) => sum + l.amount, 0);
+    const amount = discount.percent > 0
+      ? Math.round((stayTotal * Math.min(discount.percent, 100)) / 100)
+      : Math.min(toCents(discount.amount || 0), stayTotal);
+    if (amount > 0) {
+      lines.push({ key: 'discount', code: discount.code, percent: discount.percent || null, qty: 1, unit: -amount, amount: -amount });
+      applied = { code: discount.code, amount };
+    }
+  }
 
   if (Number(r.cleaningFee) > 0) {
     const fee = toCents(r.cleaningFee);
@@ -72,6 +85,26 @@ export function buildQuote(cfg, { checkIn, checkOut, guests }) {
   return {
     currency: bookingRules(cfg).currency,
     checkIn, checkOut, nights, guests,
-    lines, total, dueNow, balance: total - dueNow, depositPercent: pct, touristTaxNote,
+    lines, total, dueNow, balance: total - dueNow, depositPercent: pct, touristTaxNote, discount: applied,
   };
+}
+
+export const normalizeCode = (v) => String(v || '').trim().toUpperCase().slice(0, 30);
+
+/**
+ * Checks a discount code. Codes live in config/company.json → "discounts", e.g.
+ * { "code": "INSTA10", "percent": 10, "validUntil": "2027-01-31", "minNights": 2, "maxUses": 20, "properties": ["florence-duomo-view"] }
+ * Use "amount": 50 instead of "percent" for a fixed €50 off. Returns { discount } or { error, minNights? }.
+ */
+export function findDiscount(list, rawCode, cfg, { checkIn, checkOut }, usesOf, today = todayIn()) {
+  const code = normalizeCode(rawCode);
+  if (!/^[A-Z0-9_-]{2,30}$/.test(code)) return { error: 'invalid_code' };
+  const d = (list || []).find((x) => normalizeCode(x.code) === code);
+  if (!d || d.active === false || !(Number(d.percent) > 0 || Number(d.amount) > 0)) return { error: 'invalid_code' };
+  if (Array.isArray(d.properties) && d.properties.length && !d.properties.includes(cfg.slug)) return { error: 'code_not_for_property' };
+  if (d.validFrom && today < d.validFrom) return { error: 'invalid_code' };
+  if (d.validUntil && today > d.validUntil) return { error: 'code_expired' };
+  if (Number(d.minNights) > 0 && diffDays(checkIn, checkOut) < Number(d.minNights)) return { error: 'code_min_nights', minNights: Number(d.minNights) };
+  if (Number(d.maxUses) > 0 && usesOf(code) >= Number(d.maxUses)) return { error: 'code_used_up' };
+  return { discount: { code, percent: Number(d.percent) || 0, amount: Number(d.amount) || 0 } };
 }

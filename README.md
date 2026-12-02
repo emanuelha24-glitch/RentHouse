@@ -107,3 +107,17 @@ Once email is set up (Resend), the server emails `OWNER_EMAIL` a full copy of al
 Each photo in a property's `images` list can have an `"area"`, e.g. `"Kitchen"`, `"Bedroom 1"`, `"Terrace & Duomo view"`.
 The gallery shows the first photos plus a **View all photos** button that opens the photo tour: one tile per area, then the photos of the chosen area.
 The order of areas follows `photoAreas` in the property file; areas without photos are hidden automatically.
+
+## Discount codes
+
+Add codes to `config/company.json` → `"discounts"`:
+
+```json
+"discounts": [
+  { "code": "INSTA10", "percent": 10, "validUntil": "2027-01-31", "minNights": 2, "maxUses": 20 },
+  { "code": "WELCOME50", "amount": 50, "properties": ["florence-duomo-view"] }
+]
+```
+
+`percent` or `amount` (euros) applies to the nightly rate only. Optional: `validFrom`, `validUntil`, `minNights`, `maxUses`, `properties`, `"active": false`.
+Guests type the code in the booking box, or use a link such as `https://renthouse-firenze.com/?code=INSTA10` which fills it in automatically.

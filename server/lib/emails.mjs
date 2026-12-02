@@ -11,6 +11,7 @@ const stayLines = (b, c) => [
   `Check-in:  ${formatDate(b.checkIn)}${c.policies?.checkIn ? ` (${c.policies.checkIn})` : ''}`,
   `Check-out: ${formatDate(b.checkOut)}${c.policies?.checkOut ? ` (${c.policies.checkOut})` : ''}`,
   `Guests:    ${b.guests}`,
+  ...(b.discountCode ? [`Discount:  ${b.discountCode}${b.pricing?.discount ? ` (−${money(b.pricing.discount.amount, b.pricing.currency)})` : ''}`] : []),
 ];
 const contactLine = () => [company.contact?.email, company.contact?.whatsapp && `WhatsApp +${String(company.contact.whatsapp).replace(/\D/g, '')}`]
   .filter(Boolean).join(' · ');

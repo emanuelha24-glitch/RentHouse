@@ -76,6 +76,8 @@ export function claim(booking) {
 }
 
 export const findByRef = (ref) => db.bookings.find((b) => b.ref === ref);
+/** Confirmed bookings and active holds that used a discount code (for maxUses). */
+export const codeUses = (code) => { sweep(); return db.bookings.filter((b) => b.discountCode === code && (b.status === 'confirmed' || b.status === 'hold')).length; };
 export const findBySession = (id) => db.bookings.find((b) => b.stripeSessionId === id);
 
 export function update(booking, patch) {

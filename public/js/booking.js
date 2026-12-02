@@ -2,6 +2,15 @@
 import { $, esc, money, api, EMAIL_RE } from './util.js';
 import { DateRangePicker, shortDate, longDate, diffDays } from './calendar.js';
 
+const CODE_ERRORS = {
+  invalid_code: 'This code isn\u2019t valid. Please check it and try again.',
+  code_expired: 'This code has expired.',
+  code_used_up: 'This code has already been fully used.',
+  code_not_for_property: 'This code isn\u2019t valid for this apartment.',
+  code_min_nights: (n) => `This code is valid for stays of at least ${n} nights.`,
+};
+const codeError = (e, n) => (typeof CODE_ERRORS[e] === 'function' ? CODE_ERRORS[e](n) : CODE_ERRORS[e] || CODE_ERRORS.invalid_code);
+
 const ERRORS = {
   unavailable: 'Sorry, those dates are no longer available. Please choose different dates.',
   min_nights: 'Your stay is shorter than the minimum stay for these dates.',
@@ -31,7 +40,55 @@ export function initBooking() {
     cta: $('#cta'), msg: $('#msg'), policy: $('#policy'), waLine: $('#wa-line'), wa: $('#wa-link'),
     conf: $('#confirmation'), cal: $('#calendar'),
   };
-  const s = { avail: null, guests: 2, quote: null, state: 'idle', seq: 0 };
+  const s = { avail: null, guests: 2, quote: null, state: 'idle', seq: 0, code: '' };
+
+  // ---------- discount code ----------
+  const promo = {
+    toggle: $('#promo-toggle'), box: $('#promo-box'), input: $('#promo-input'), apply: $('#promo-apply'),
+    applied: $('#promo-applied'), remove: $('#promo-remove'), msg: $('#promo-msg'),
+  };
+  const promoMsg = (text, ok = false) => { promo.msg.hidden = !text; promo.msg.textContent = text || ''; promo.msg.classList.toggle('is-ok', ok); };
+  const remember = (code) => { try { code ? sessionStorage.setItem('rh_code', code) : sessionStorage.removeItem('rh_code'); } catch { /* private mode */ } };
+  function showPromoState(applied) {
+    promo.applied.hidden = !applied;
+    promo.box.hidden = Boolean(applied) || promo.toggle.getAttribute('aria-expanded') !== 'true';
+    promo.toggle.hidden = Boolean(applied);
+    if (applied) promo.applied.querySelector('span').textContent = `\u2713 Code ${s.code} applied`;
+  }
+  function openPromo() {
+    promo.toggle.setAttribute('aria-expanded', 'true');
+    promo.box.hidden = false;
+    promo.input.focus();
+  }
+  function applyCode(raw) {
+    const code = String(raw || '').trim().toUpperCase().slice(0, 30);
+    if (!code) { promoMsg('Please enter a code.'); return; }
+    s.code = code;
+    remember(code);
+    const { checkIn, checkOut } = picker.value;
+    if (checkIn && checkOut) onDates(picker.value);
+    else { promoMsg(`Code ${code} saved \u2013 choose your dates to see the discount.`, true); }
+  }
+  function removeCode() {
+    s.code = ''; remember(''); promo.input.value = ''; promoMsg('');
+    showPromoState(false);
+    const { checkIn, checkOut } = picker.value;
+    if (checkIn && checkOut) onDates(picker.value);
+  }
+  promo.toggle.addEventListener('click', () => (promo.box.hidden ? openPromo() : (promo.box.hidden = true, promo.toggle.setAttribute('aria-expanded', 'false'))));
+  promo.apply.addEventListener('click', () => applyCode(promo.input.value));
+  promo.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyCode(promo.input.value); } });
+  promo.remove.addEventListener('click', removeCode);
+  function handleCodeResult(c) {
+    if (!c) return;
+    if (c.applied) { promoMsg(''); showPromoState(true); return; }
+    if (c.error) {
+      promoMsg(codeError(c.error, c.minNights));
+      s.code = ''; remember('');
+      showPromoState(false);
+      openPromo();
+    }
+  }
 
   const picker = new DateRangePicker(el.cal, {
     onChange: onDates,
@@ -60,9 +117,10 @@ export function initBooking() {
 
   function renderQuote(q) {
     const label = (l) => (l.key === 'stay' ? `${l.qty} ${l.qty === 1 ? 'night' : 'nights'} × ${money(l.unit, q.currency)}`
+      : l.key === 'discount' ? `Discount <small>${esc(l.code)}${l.percent ? ` \u00b7 ${l.percent}% off the nightly rate` : ''}</small>`
       : l.key === 'cleaning' ? 'Cleaning fee'
       : `Tourist tax <small>${l.qty} person-nights × ${money(l.unit, q.currency)}</small>`);
-    let html = q.lines.map((l) => `<div class="quote__row"><span>${label(l)}</span><span>${money(l.amount, q.currency)}</span></div>`).join('');
+    let html = q.lines.map((l) => `<div class="quote__row${l.key === 'discount' ? ' quote__row--discount' : ''}"><span>${label(l)}</span><span>${l.amount < 0 ? '\u2212' + money(-l.amount, q.currency) : money(l.amount, q.currency)}</span></div>`).join('');
     html += `<div class="quote__row quote__row--total"><span>Total</span><span>${money(q.total, q.currency)}</span></div>`;
     if (q.balance > 0) {
       html += `<div class="quote__row quote__row--due"><span>Due now (${q.depositPercent}%)</span><span>${money(q.dueNow, q.currency)}</span></div>`
@@ -91,7 +149,7 @@ export function initBooking() {
     s.state = 'loading';
     setCta();
     const seq = ++s.seq;
-    const { ok, status, data } = await api(`${API}/quote`, { method: 'POST', body: { checkIn, checkOut, guests: s.guests } });
+    const { ok, status, data } = await api(`${API}/quote`, { method: 'POST', body: { checkIn, checkOut, guests: s.guests, ...(s.code ? { code: s.code } : {}) } });
     if (seq !== s.seq) return; // a newer selection superseded this one
     if (!ok) {
       s.state = 'error';
@@ -100,6 +158,7 @@ export function initBooking() {
       return setCta();
     }
     s.state = 'ready';
+    handleCodeResult(data.code);
     if (data.pricingReady) { s.quote = data.quote; renderQuote(data.quote); }
     else {
       s.quote = { dueNow: 0, currency: 'EUR' };
@@ -166,12 +225,13 @@ export function initBooking() {
     s.state = 'busy';
     setCta();
     const { checkIn, checkOut } = picker.value;
-    const { ok, data } = await api(`${API}/reserve`, { method: 'POST', body: { checkIn, checkOut, guests: s.guests, guest, acceptTerms: true, website: f.get('website') } });
+    const { ok, data } = await api(`${API}/reserve`, { method: 'POST', body: { checkIn, checkOut, guests: s.guests, guest, acceptTerms: true, website: f.get('website'), ...(s.code ? { code: s.code } : {}) } });
     if (!ok) {
       s.state = 'ready';
       setCta();
-      showMsg(ERRORS[data.error] || ERRORS.network);
+      showMsg(ERRORS[data.error] || (data.error?.startsWith('code_') || data.error === 'invalid_code' ? codeError(data.error, data.minNights) : ERRORS.network));
       if (data.error === 'unavailable') loadAvailability();
+      if (data.error?.startsWith('code_') || data.error === 'invalid_code') { s.code = ''; remember(''); showPromoState(false); }
       return;
     }
     if (data.mode === 'pay' && data.url) { window.location.assign(data.url); return; }
@@ -217,6 +277,10 @@ export function initBooking() {
   // Dates chosen in the home-page search arrive as ?checkIn=…&checkOut=…&guests=…
   function applySearch() {
     const q = new URLSearchParams(location.search);
+    // Discount code from a link (?code=INSTA10) or remembered from the home page.
+    let code = q.get('code');
+    if (!code) { try { code = sessionStorage.getItem('rh_code'); } catch { /* private mode */ } }
+    if (code) { promo.input.value = code.toUpperCase(); openPromo(); s.code = code.trim().toUpperCase().slice(0, 30); remember(s.code); promoMsg(`Code ${s.code} will be applied when you choose your dates.`, true); }
     const g = Number(q.get('guests'));
     if (g) setGuests(g);
     const ci = q.get('checkIn'), co = q.get('checkOut');

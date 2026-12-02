@@ -81,6 +81,16 @@
         <div id="quote" class="quote" aria-live="polite"></div>
 
         <form id="guest-form" class="form" novalidate>
+          <div class="promo" id="promo">
+            <button type="button" class="linklike promo__toggle" id="promo-toggle" aria-expanded="false" aria-controls="promo-box">Have a discount code?</button>
+            <div class="promo__box" id="promo-box" hidden>
+              <label class="sr" for="promo-input">Discount code</label>
+              <input id="promo-input" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Enter your code">
+              <button type="button" class="btn btn--dark btn--sm" id="promo-apply">Apply</button>
+            </div>
+            <p class="promo__applied" id="promo-applied" hidden><span></span> <button type="button" class="linklike" id="promo-remove">Remove</button></p>
+            <p class="promo__msg" id="promo-msg" role="status" hidden></p>
+          </div>
           <fieldset id="guest-fields" disabled>
             <legend class="sr">Guest details</legend>
             <label class="field"><span>Full name</span><input name="name" autocomplete="name" required maxlength="100"></label>

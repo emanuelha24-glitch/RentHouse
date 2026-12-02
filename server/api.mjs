@@ -2,9 +2,9 @@
 // Stripe webhook, contact form, admin.
 import crypto from 'node:crypto';
 import { env, paymentsReady } from './lib/env.mjs';
-import { properties, getProperty, whatsappUrl } from './lib/config.mjs';
+import { company, properties, getProperty, whatsappUrl } from './lib/config.mjs';
 import { addDays, eachNight, todayIn, diffDays } from './lib/dates.mjs';
-import { bookingRules, buildQuote, pricingReady, validateStay, minNightsFor } from './lib/pricing.mjs';
+import { bookingRules, buildQuote, pricingReady, validateStay, minNightsFor, findDiscount, normalizeCode } from './lib/pricing.mjs';
 import * as store from './lib/store.mjs';
 import * as ical from './lib/ical.mjs';
 import * as stripe from './lib/stripe.mjs';
@@ -80,11 +80,18 @@ function releaseHold(session) {
 }
 
 /** Availability + price for one property and stay. */
-function check(c, stay) {
+const resolveCode = (c, stay, code) => (code ? findDiscount(company.discounts, code, c, stay, store.codeUses) : {});
+
+function check(c, stay, code = '') {
   const error = validateStay(c, stay);
   if (error) return { available: false, error, minNights: minNightsFor(c, stay.checkIn) };
   if (!store.isFree(c.slug, stay.checkIn, stay.checkOut)) return { available: false, error: 'unavailable' };
-  return { available: true, quote: pricingReady(c) ? buildQuote(c, stay) : null, nights: diffDays(stay.checkIn, stay.checkOut) };
+  const d = resolveCode(c, stay, code);
+  return {
+    available: true, nights: diffDays(stay.checkIn, stay.checkOut),
+    quote: pricingReady(c) ? buildQuote(c, stay, d.discount) : null,
+    code: code ? { code: normalizeCode(code), applied: Boolean(d.discount), error: d.error || null, minNights: d.minNights || null } : null,
+  };
 }
 
 // ---------- routes ----------
@@ -139,10 +146,10 @@ propertyRoute('GET', '/availability', async ({ res, c }) => {
 propertyRoute('POST', '/quote', async ({ res, body, ip, c }) => {
   if (limited(`quote:${ip}`, 60, 60_000)) return json(res, 429, { error: 'rate_limited' });
   await ical.ensureFresh(120_000).catch(() => {});
-  const r = check(c, pickStay(body));
+  const r = check(c, pickStay(body), str(body?.code, 30));
   if (!r.available) return json(res, r.error === 'unavailable' ? 409 : 422, { error: r.error, minNights: r.minNights });
-  if (!r.quote) return json(res, 200, { pricingReady: false, nights: r.nights });
-  json(res, 200, { pricingReady: true, quote: r.quote });
+  if (!r.quote) return json(res, 200, { pricingReady: false, nights: r.nights, code: r.code });
+  json(res, 200, { pricingReady: true, quote: r.quote, code: r.code });
 });
 
 propertyRoute('POST', '/reserve', async ({ res, body, ip, c }) => {
@@ -156,8 +163,12 @@ propertyRoute('POST', '/reserve', async ({ res, body, ip, c }) => {
   if (body.acceptTerms !== true) return json(res, 422, { error: 'terms_required' });
 
   await ical.ensureFresh(120_000).catch(() => {});
-  const quote = pricingReady(c) ? buildQuote(c, stay) : null;
-  const base = { id: crypto.randomUUID(), ref: store.newRef(), propertyId: c.slug, ...stay, guest, pricing: quote, createdAt: Date.now() };
+  const code = str(body.code, 30);
+  const d = resolveCode(c, stay, code);
+  if (d.error) return json(res, 422, { error: d.error, minNights: d.minNights || null });
+  const quote = pricingReady(c) ? buildQuote(c, stay, d.discount) : null;
+  const base = { id: crypto.randomUUID(), ref: store.newRef(), propertyId: c.slug, ...stay, guest, pricing: quote,
+    discountCode: d.discount?.code || null, createdAt: Date.now() };
 
   // ----- request mode: nothing is blocked, owner follows up personally -----
   if (bookingMode(c) !== 'pay') {
