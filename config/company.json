@@ -25,5 +25,12 @@
   "payment": {
     "depositPercent": 100
   },
-  "discounts": []
+  "discounts": [
+    {
+      "code": "OWNERTEST",
+      "amount": 170,
+      "maxUses": 1,
+      "validUntil": "2026-12-31"
+    }
+  ]
 }
