@@ -152,7 +152,8 @@ export class DateRangePicker {
         d === today && 'is-today',
         isStart && 'is-start', isEnd && 'is-end', inRange && 'is-range'].filter(Boolean).join(' ');
       const status = isStart ? 'check-in' : isEnd ? 'check-out' : st.ok ? 'available' : unavailable.has(d) ? 'unavailable' : 'not selectable';
-      html += `<button type="button" class="${cls}" data-date="${d}" tabindex="-1" aria-disabled="${!st.ok}" aria-pressed="${isStart || isEnd}" aria-label="${longDate(d)}, ${status}">${n}</button>`;
+      const price = this._nightFree(d) ? (this.data.prices || {})[d] : null;
+      html += `<button type="button" class="${cls}${price ? ' has-price' : ''}" data-date="${d}" tabindex="-1" aria-disabled="${!st.ok}" aria-pressed="${isStart || isEnd}" aria-label="${longDate(d)}, ${status}${price ? `, €${price} per night` : ''}"><span class="day__n">${n}</span>${price ? `<span class="day__p" aria-hidden="true">€${price}</span>` : ''}</button>`;
     }
     return `${html}</div></div>`;
   }

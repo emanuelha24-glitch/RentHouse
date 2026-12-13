@@ -132,9 +132,16 @@ propertyRoute('GET', '/availability', async ({ res, c }) => {
   }
   // Nights with no published price cannot be booked online, so the calendar shows them as unavailable.
   if (pricingReady(c)) for (const night of eachNight(today, end)) if (nightlyRate(c, night) === null) blocked.add(night);
+  // Price per night (whole euros) for every bookable night, shown under each date in the calendar.
+  const prices = {};
+  if (pricingReady(c)) for (const night of eachNight(today, addDays(until, 1))) {
+    const rate = blocked.has(night) ? null : nightlyRate(c, night);
+    if (rate) prices[night] = Math.round(rate);
+  }
   json(res, 200, {
     today, until,
     unavailableNights: [...blocked].sort(),
+    prices,
     rules: { ...rules, maxGuests: rules.maxGuests || 6 },
     mode: bookingMode(c),
     pricingReady: pricingReady(c),

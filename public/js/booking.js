@@ -196,7 +196,7 @@ export function initBooking() {
     s.avail = data;
     const cleared = picker.setData({
       today: data.today, until: data.until, unavailable: new Set(data.unavailableNights),
-      minNights: data.rules.minNights, maxNights: data.rules.maxNights, seasonal: data.seasonalMinNights,
+      minNights: data.rules.minNights, maxNights: data.rules.maxNights, seasonal: data.seasonalMinNights, prices: data.prices || {},
     });
     if (first) { setGuests(s.guests); el.hint.textContent = minStayHint(); applySearch(); }
     if (cleared) showMsg('Those dates were just booked by someone else. Please choose new dates.');
