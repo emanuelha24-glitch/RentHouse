@@ -2,9 +2,9 @@
   "slug": "florence-city-center",
   "order": 2,
   "city": "Florence",
-  "summary": "An apartment in the centre of Florence, booked direct with Renthouse.",
+  "summary": "Entire 3-bedroom apartment in central Florence with a quiet courtyard view.",
   "name": "Florence City Center",
-  "tagline": "Stay in the heart of Florence, book direct.",
+  "tagline": "Three bedrooms and a quiet courtyard view in central Florence.",
   "address": {
     "street": null,
     "postalCode": null,
@@ -14,11 +14,12 @@
   },
   "coordinates": null,
   "property": {
-    "bedrooms": null,
-    "bathrooms": null,
-    "maxGuests": null,
+    "bedrooms": 3,
+    "bathrooms": 1,
+    "maxGuests": 6,
     "walkToDuomoMinutes": null,
-    "bedroomDetails": []
+    "bedroomDetails": [],
+    "entirePlace": true
   },
   "rates": {
     "currency": "EUR",
@@ -115,10 +116,10 @@
     "leadDays": 0
   },
   "policies": {
-    "checkIn": null,
-    "checkOut": null,
+    "checkIn": "From 15:00",
+    "checkOut": "By 11:00",
     "parking": null,
-    "cancellation": null,
+    "cancellation": "Free cancellation until 1 day before check-in, with a full refund. Cancellations after that are not refunded.",
     "houseRules": null
   },
   "images": [
@@ -127,30 +128,130 @@
       "small": "coming-soon-540.webp",
       "width": 1080,
       "height": 1350,
-      "alt": "Florence City Center: photos coming soon",
+      "alt": "Living room: photos coming soon",
       "caption": "Photos coming soon",
-      "area": "The apartment",
+      "area": "Living room",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Kitchen: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Kitchen",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 1: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 1",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 2: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 2",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bedroom 3: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bedroom 3",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Bathroom: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Bathroom",
+      "placeholder": true
+    },
+    {
+      "file": "coming-soon.webp",
+      "small": "coming-soon-540.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Courtyard view: photos coming soon",
+      "caption": "Photos coming soon",
+      "area": "Courtyard view",
       "placeholder": true
     }
   ],
   "photoAreas": [
-    "The apartment"
+    "Living room",
+    "Kitchen",
+    "Bedroom 1",
+    "Bedroom 2",
+    "Bedroom 3",
+    "Bathroom",
+    "Courtyard view"
   ],
   "nearby": [],
-  "lead": "A Renthouse apartment in the centre of Florence. Book direct with us and talk to the owner, not a platform.",
+  "lead": "An entire three-bedroom apartment, yours alone, looking onto a quiet courtyard in the centre of Florence.",
   "highlights": [
-    "Central Florence",
-    "Book direct"
+    "3 bedrooms",
+    "Entire apartment",
+    "Courtyard view",
+    "Up to 6 guests"
   ],
   "description": [
-    "Florence City Center is a Renthouse apartment in the centre of Florence. You book it directly with us: no platform in between, a clear price before you pay, and the owner on WhatsApp before and during your stay.",
-    "Photos and full details of the apartment are on their way. Until then, ask us anything and we will answer personally."
+    "Florence City Center is an entire apartment rented to a single group at a time. Three bedrooms and a fully equipped kitchen make it easy to settle in, whether you are here for a long weekend or a longer stay, with a washing machine and dryer for the practical side of travel.",
+    "The windows look onto a quiet courtyard, so city noise stays outside while you stay in the centre of Florence."
   ],
-  "amenities": [],
+  "amenities": [
+    {
+      "icon": "key",
+      "title": "Entire apartment",
+      "sub": "Rented to one group only"
+    },
+    {
+      "icon": "bed",
+      "title": "3 bedrooms",
+      "sub": "Up to 6 guests"
+    },
+    {
+      "icon": "bath",
+      "title": "1 bathroom"
+    },
+    {
+      "icon": "kitchen",
+      "title": "Fully equipped kitchen"
+    },
+    {
+      "icon": "wash",
+      "title": "Washing machine"
+    },
+    {
+      "icon": "dryer",
+      "title": "Dryer"
+    },
+    {
+      "icon": "quiet",
+      "title": "Courtyard view",
+      "sub": "Quiet, away from street noise"
+    }
+  ],
   "locationTitle": "In the centre of Florence",
   "seo": {
-    "title": "Florence City Center | Apartment in Central Florence | Renthouse",
-    "description": "Book direct with Renthouse: an apartment in the centre of Florence. Live availability, clear prices and secure payment."
+    "title": "Florence City Center | Entire 3-Bedroom Apartment, Courtyard View | Renthouse",
+    "description": "Book direct: an entire 3-bedroom apartment in central Florence with a quiet courtyard view, for up to 6 guests. Live availability, clear prices, secure payment."
   },
   "legal": {
     "cin": null,

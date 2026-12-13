@@ -16,7 +16,7 @@
   "property": {
     "bedrooms": 3,
     "bathrooms": 1,
-    "maxGuests": null,
+    "maxGuests": 6,
     "walkToDuomoMinutes": 10,
     "bedroomDetails": [],
     "entirePlace": true
@@ -103,10 +103,10 @@
     "leadDays": 0
   },
   "policies": {
-    "checkIn": null,
-    "checkOut": null,
+    "checkIn": "From 15:00",
+    "checkOut": "By 11:00",
     "parking": null,
-    "cancellation": null,
+    "cancellation": "Free cancellation until 1 day before check-in, with a full refund. Cancellations after that are not refunded.",
     "houseRules": null
   },
   "images": [
