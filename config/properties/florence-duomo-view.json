@@ -31,66 +31,66 @@
       {
         "from": "2026-12-13",
         "to": "2026-12-13",
-        "nightly": 157
+        "nightly": 176
       },
       {
         "from": "2026-12-14",
         "to": "2026-12-17",
-        "nightly": 150
+        "nightly": 168
       },
       {
         "from": "2026-12-18",
         "to": "2026-12-20",
-        "nightly": 182
+        "nightly": 204
       },
       {
         "from": "2026-12-21",
         "to": "2026-12-28",
-        "nightly": 191
+        "nightly": 215
       },
       {
         "from": "2026-12-29",
         "to": "2026-12-29",
-        "nightly": 216
+        "nightly": 243
       },
       {
         "from": "2026-12-30",
         "to": "2026-12-30",
-        "nightly": 238
+        "nightly": 268
       },
       {
         "from": "2027-01-02",
         "to": "2027-01-03",
-        "nightly": 238
+        "nightly": 268
       },
       {
         "from": "2027-01-04",
         "to": "2027-01-04",
-        "nightly": 156
+        "nightly": 176
       },
       {
         "from": "2027-01-05",
         "to": "2027-01-10",
-        "nightly": 140,
-        "weekend": 148
+        "nightly": 158,
+        "weekend": 166
       },
       {
         "from": "2027-01-15",
         "to": "2027-01-31",
-        "nightly": 140,
-        "weekend": 148
+        "nightly": 158,
+        "weekend": 166
       },
       {
         "from": "2027-02-01",
         "to": "2027-02-06",
-        "nightly": 148,
-        "weekend": 156
+        "nightly": 166,
+        "weekend": 176
       },
       {
         "from": "2027-02-13",
         "to": "2027-02-28",
-        "nightly": 148,
-        "weekend": 156
+        "nightly": 166,
+        "weekend": 176
       }
     ],
     "touristTax": {
