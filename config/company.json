@@ -28,9 +28,9 @@
   "discounts": [
     {
       "code": "OWNERTEST",
-      "amount": 170,
       "maxUses": 1,
-      "validUntil": "2026-12-31"
+      "validUntil": "2026-12-31",
+      "percent": 96
     }
   ]
 }

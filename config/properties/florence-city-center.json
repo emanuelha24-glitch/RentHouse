@@ -31,79 +31,79 @@
       {
         "from": "2026-12-13",
         "to": "2026-12-16",
-        "nightly": 190
+        "nightly": 152
       },
       {
         "from": "2026-12-17",
         "to": "2026-12-17",
-        "nightly": 230
+        "nightly": 184
       },
       {
         "from": "2026-12-18",
         "to": "2026-12-19",
-        "nightly": 240
+        "nightly": 192
       },
       {
         "from": "2026-12-20",
         "to": "2026-12-20",
-        "nightly": 230
+        "nightly": 184
       },
       {
         "from": "2026-12-21",
         "to": "2026-12-24",
-        "nightly": 229
+        "nightly": 183
       },
       {
         "from": "2026-12-25",
         "to": "2026-12-28",
-        "nightly": 239
+        "nightly": 191
       },
       {
         "from": "2026-12-29",
         "to": "2026-12-30",
-        "nightly": 260
+        "nightly": 208
       },
       {
         "from": "2027-01-06",
         "to": "2027-01-10",
-        "nightly": 165,
-        "weekend": 175
+        "nightly": 132,
+        "weekend": 140
       },
       {
         "from": "2027-01-15",
         "to": "2027-01-21",
-        "nightly": 165,
-        "weekend": 175
+        "nightly": 132,
+        "weekend": 140
       },
       {
         "from": "2027-01-25",
         "to": "2027-01-27",
-        "nightly": 165,
-        "weekend": 175
+        "nightly": 132,
+        "weekend": 140
       },
       {
         "from": "2027-01-30",
         "to": "2027-01-31",
-        "nightly": 165,
-        "weekend": 175
+        "nightly": 132,
+        "weekend": 140
       },
       {
         "from": "2027-02-01",
         "to": "2027-02-04",
-        "nightly": 175,
-        "weekend": 185
+        "nightly": 140,
+        "weekend": 148
       },
       {
         "from": "2027-02-07",
         "to": "2027-02-11",
-        "nightly": 175,
-        "weekend": 185
+        "nightly": 140,
+        "weekend": 148
       },
       {
         "from": "2027-02-16",
         "to": "2027-02-28",
-        "nightly": 175,
-        "weekend": 185
+        "nightly": 140,
+        "weekend": 148
       }
     ],
     "touristTax": {
