@@ -18,7 +18,8 @@
     "bathrooms": 1,
     "maxGuests": null,
     "walkToDuomoMinutes": 10,
-    "bedroomDetails": []
+    "bedroomDetails": [],
+    "entirePlace": true
   },
   "rates": {
     "currency": "EUR",
@@ -26,11 +27,77 @@
     "minNights": 1,
     "maxNights": 30,
     "cleaningFee": null,
-    "seasonal": [],
+    "seasonal": [
+      {
+        "from": "2026-12-13",
+        "to": "2026-12-13",
+        "nightly": 196
+      },
+      {
+        "from": "2026-12-14",
+        "to": "2026-12-17",
+        "nightly": 187
+      },
+      {
+        "from": "2026-12-18",
+        "to": "2026-12-20",
+        "nightly": 227
+      },
+      {
+        "from": "2026-12-21",
+        "to": "2026-12-28",
+        "nightly": 239
+      },
+      {
+        "from": "2026-12-29",
+        "to": "2026-12-29",
+        "nightly": 270
+      },
+      {
+        "from": "2026-12-30",
+        "to": "2026-12-30",
+        "nightly": 298
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-03",
+        "nightly": 298
+      },
+      {
+        "from": "2027-01-04",
+        "to": "2027-01-04",
+        "nightly": 195
+      },
+      {
+        "from": "2027-01-05",
+        "to": "2027-01-10",
+        "nightly": 175,
+        "weekend": 185
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-31",
+        "nightly": 175,
+        "weekend": 185
+      },
+      {
+        "from": "2027-02-01",
+        "to": "2027-02-06",
+        "nightly": 185,
+        "weekend": 195
+      },
+      {
+        "from": "2027-02-13",
+        "to": "2027-02-28",
+        "nightly": 185,
+        "weekend": 195
+      }
+    ],
     "touristTax": {
-      "mode": null,
-      "perPersonPerNight": null,
-      "maxNights": null
+      "mode": "onsite",
+      "perPersonPerNight": 6,
+      "maxNights": 7,
+      "exemptUnderAge": 12
     },
     "bookingWindowDays": 540,
     "leadDays": 0

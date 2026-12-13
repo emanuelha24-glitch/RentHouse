@@ -503,3 +503,6 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .promo__msg.is-ok { color: var(--ok); }
 .quote__row--discount { color: var(--ok); font-weight: 600; }
 .quote__row--discount small { color: var(--ok); opacity: .85; font-weight: 500; }
+
+/* Lists with nothing to show yet stay hidden */
+.amenities:empty, .hero__facts:empty { display: none; }

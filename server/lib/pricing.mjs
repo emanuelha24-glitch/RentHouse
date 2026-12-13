@@ -3,7 +3,8 @@ import { isISO, addDays, diffDays, todayIn, eachNight } from './dates.mjs';
 
 const toCents = (v) => Math.round(Number(v) * 100);
 
-export const pricingReady = (cfg) => Number(cfg.rates?.baseNightly) > 0;
+const priced = (s) => Number(s.nightly) > 0;
+export const pricingReady = (cfg) => Number(cfg.rates?.baseNightly) > 0 || (cfg.rates?.seasonal || []).some(priced);
 
 export function bookingRules(cfg) {
   const r = cfg.rates || {};
@@ -20,6 +21,22 @@ export function bookingRules(cfg) {
 const seasonFor = (cfg, night) =>
   (cfg.rates?.seasonal || []).find((s) => night >= s.from && night <= s.to) || null;
 
+const WEEKEND = new Set([5, 6]); // Friday and Saturday nights
+const weekday = (iso) => new Date(`${iso}T00:00:00Z`).getUTCDay();
+
+/**
+ * Price in euros for one night (the night that starts on `night`), or null when no price is set.
+ * rates.seasonal: [{ "from": "2027-01-05", "to": "2027-01-31", "nightly": 175, "weekend": 185 }]
+ * "weekend" (optional) applies to Friday and Saturday nights. Nights outside every priced range
+ * use rates.baseNightly; with no baseNightly they cannot be booked online.
+ */
+export function nightlyRate(cfg, night) {
+  const s = (cfg.rates?.seasonal || []).find((x) => priced(x) && night >= x.from && night <= x.to);
+  if (s) return Number(s.weekend) > 0 && WEEKEND.has(weekday(night)) ? Number(s.weekend) : Number(s.nightly);
+  const base = Number(cfg.rates?.baseNightly);
+  return base > 0 ? base : null;
+}
+
 export const minNightsFor = (cfg, checkIn) =>
   Math.max(bookingRules(cfg).minNights, Number(seasonFor(cfg, checkIn)?.minNights) || 0);
 
@@ -35,6 +52,7 @@ export function validateStay(cfg, { checkIn, checkOut, guests }, today = todayIn
   if (nights > rules.maxNights) return 'max_nights';
   const g = Number(guests);
   if (!Number.isInteger(g) || g < 1 || g > (rules.maxGuests || 20)) return 'invalid_guests';
+  if (pricingReady(cfg) && eachNight(checkIn, checkOut).some((n) => nightlyRate(cfg, n) === null)) return 'no_rate';
   return null;
 }
 
@@ -43,7 +61,7 @@ export function buildQuote(cfg, { checkIn, checkOut, guests }, discount = null) 
   const nights = diffDays(checkIn, checkOut);
   const byRate = new Map();
   for (const night of eachNight(checkIn, checkOut)) {
-    const rate = toCents(seasonFor(cfg, night)?.nightly ?? r.baseNightly);
+    const rate = toCents(nightlyRate(cfg, night));
     byRate.set(rate, (byRate.get(rate) || 0) + 1);
   }
   const lines = [...byRate].map(([unit, qty]) => ({ key: 'stay', qty, unit, amount: unit * qty }));
@@ -74,7 +92,7 @@ export function buildQuote(cfg, { checkIn, checkOut, guests }, discount = null) 
     if (tax.mode === 'online') {
       lines.push({ key: 'tourist_tax', qty: guests * taxNights, unit, amount: unit * guests * taxNights });
     } else if (tax.mode === 'onsite') {
-      touristTaxNote = { perPersonPerNight: unit, maxNights: Number(tax.maxNights) || null };
+      touristTaxNote = { perPersonPerNight: unit, maxNights: Number(tax.maxNights) || null, exemptUnderAge: Number(tax.exemptUnderAge) || null };
     }
   }
 

@@ -22,6 +22,7 @@ fs.writeFileSync(path.join(cfgDir, 'company.json'), JSON.stringify(company));
 const base = JSON.parse(fs.readFileSync(new URL('../config/properties/florence-duomo-view.json', import.meta.url)));
 base.property.maxGuests = 6;
 base.rates.baseNightly = 200;
+base.rates.seasonal = [];
 base.rates.cleaningFee = 80;
 base.rates.minNights = 2;
 base.rates.touristTax = { mode: 'onsite', perPersonPerNight: 5, maxNights: 7 };
@@ -174,4 +175,25 @@ test('discount codes: applied to nightly rate only, validated on the server, cha
   assert.equal(s2.amount_total, 62000, 'Stripe charged the discounted total');
   const rejected = await post(`${P2}/reserve`, { checkIn: addDays(end, 5), checkOut: addDays(end, 8), guests: 2, guest: { name: 'Code User', email: 'code2@x.io' }, acceptTerms: true, code: 'NOPE' });
   assert.equal(rejected.status, 422);
+});
+
+test('prices by date: weekend rate, base fallback, unpriced nights not bookable', async () => {
+  const { nightlyRate, validateStay, buildQuote, pricingReady } = await import('../server/lib/pricing.mjs');
+  const cfg = { slug: 'x', property: { maxGuests: 4 }, rates: { minNights: 1, maxNights: 30, seasonal: [
+    { from: '2030-01-07', to: '2030-01-13', nightly: 175, weekend: 185 },
+  ] } };
+  assert.equal(pricingReady(cfg), true);
+  assert.equal(nightlyRate(cfg, '2030-01-10'), 175); // Thursday
+  assert.equal(nightlyRate(cfg, '2030-01-11'), 185); // Friday
+  assert.equal(nightlyRate(cfg, '2030-01-12'), 185); // Saturday
+  assert.equal(nightlyRate(cfg, '2030-01-13'), 175); // Sunday
+  assert.equal(nightlyRate(cfg, '2030-01-14'), null);
+  const today = '2029-12-01';
+  assert.equal(validateStay(cfg, { checkIn: '2030-01-10', checkOut: '2030-01-13', guests: 2 }, today), null);
+  assert.equal(validateStay(cfg, { checkIn: '2030-01-12', checkOut: '2030-01-15', guests: 2 }, today), 'no_rate');
+  const q = buildQuote(cfg, { checkIn: '2030-01-10', checkOut: '2030-01-13', guests: 2 });
+  assert.equal(q.total, (175 + 185 + 185) * 100);
+  cfg.rates.baseNightly = 150;
+  assert.equal(nightlyRate(cfg, '2030-01-14'), 150);
+  assert.equal(validateStay(cfg, { checkIn: '2030-01-12', checkOut: '2030-01-15', guests: 2 }, today), null);
 });

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { env, paymentsReady } from './lib/env.mjs';
 import { company, properties, whatsappUrl } from './lib/config.mjs';
 import { pricingReady, bookingRules } from './lib/pricing.mjs';
+import { todayIn } from './lib/dates.mjs';
 
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ld = (data) => JSON.stringify(data).replaceAll('<', '\\u003c');
@@ -28,15 +29,18 @@ const MARK = '<img class="mark" src="/brand/renthouse-mark.png" width="151" heig
 const MARK_WHITE = '<img class="mark" src="/brand/renthouse-mark-white.png" width="151" height="190" alt="" aria-hidden="true">';
 
 // ---------- property helpers ----------
-const addressLine = (c) => `${c.address.street}, ${[c.address.postalCode, c.address.city].filter(Boolean).join(' ')}, Italy`;
+const addressLine = (c) => [c.address.street, [c.address.postalCode, c.address.city].filter(Boolean).join(' '), 'Italy'].filter(Boolean).join(', ');
 const imagesOf = (c) => (c.images || []).filter((i) => i.file && fs.existsSync(path.join(env.publicDir, 'images', i.file)));
 const realImagesOf = (c) => imagesOf(c).filter((i) => !i.placeholder);
 const heroOf = (c) => { const im = realImagesOf(c); return im.find((i) => i.hero) || im[0] || null; };
 const instant = (c) => paymentsReady() && pricingReady(c) && bookingRules(c).maxGuests;
 const money0 = (v, cur = 'EUR') => new Intl.NumberFormat('en-IE', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(v);
-const fromPrice = (c) => (pricingReady(c)
-  ? Math.min(Number(c.rates.baseNightly), ...(c.rates.seasonal || []).map((s) => Number(s.nightly)).filter((n) => n > 0))
-  : null);
+const fromPrice = (c) => {
+  if (!pricingReady(c)) return null;
+  const today = todayIn();
+  const all = [Number(c.rates.baseNightly), ...(c.rates.seasonal || []).filter((s) => s.to >= today).map((s) => Number(s.nightly))].filter((n) => n > 0);
+  return all.length ? Math.min(...all) : null;
+};
 const facts = (c) => {
   const p = c.property || {};
   return [p.bedrooms && `${p.bedrooms} bedroom${p.bedrooms > 1 ? 's' : ''}`, p.bathrooms && `${p.bathrooms} bathroom${p.bathrooms > 1 ? 's' : ''}`,
@@ -256,7 +260,14 @@ const propertyParts = (c) => {
     registration: [c.legal?.cin && `CIN ${c.legal.cin}`, c.legal?.cir && `CIR ${c.legal.cir}`].filter(Boolean).map((t) => `<p class="fine">${esc(t)}</p>`).join(''),
     gallery: galleryPreview(c, images.filter((i) => !i.placeholder), images),
     photoTour: photoTour(c, images),
-    nearby: (c.nearby || []).map((n) => `<li><span class="nb__name">${esc(n.name)}${n.note ? `<small>${esc(n.note)}</small>` : ''}</span><span class="nb__time">${esc(n.minutes)} min</span></li>`).join(''),
+    nearbyBlock: c.nearby?.length
+      ? `<h3 class="serif">Walking distances</h3><ul class="nearby">${c.nearby.map((n) => `<li><span class="nb__name">${esc(n.name)}${n.note ? `<small>${esc(n.note)}</small>` : ''}</span><span class="nb__time">${esc(n.minutes)} min</span></li>`).join('')}</ul>
+        <p class="fine">Approximate walking times from the apartment.</p>`
+      : '<p class="muted">Full location details for this apartment are coming soon. Ask us anything on WhatsApp.</p>',
+    mapButtons: c.address.street
+      ? `<div class="btn-row"><a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(addr)}&amp;travelmode=walking" target="_blank" rel="noopener">Walking directions</a>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(addr)}" target="_blank" rel="noopener">Open in Maps</a></div>`
+      : '',
     reviews: c.reviews?.length ? reviewCards(c.reviews) : `<div class="reviews-empty card"><p class="serif">Guest reviews will appear here.</p>
       <p class="muted">We only publish genuine reviews from guests who stayed with us. Have a question before you book? We are happy to answer it directly.</p>
       <a class="btn btn--ghost" href="#contact">Ask us anything</a></div>`,
@@ -268,7 +279,7 @@ const propertyParts = (c) => {
         ? `Check-in: ${pol.checkIn || 'to be confirmed'}. Check-out: ${pol.checkOut || 'to be confirmed'}. Need something different? Message us and we will do our best.`
         : 'Check-in and check-out times are confirmed with your booking. If you would like an earlier arrival or later departure, just ask us.'],
       ['Is there parking?', pol.parking || 'Parking options depend on the area, so please ask us before you travel and we will advise on the best option for your plans.'],
-      ['Will I share the apartment with other guests?', 'No. The apartment is rented exclusively to one group at a time.'],
+      ...(p.entirePlace ? [['Will I share the apartment with other guests?', 'No. The apartment is rented exclusively to one group at a time.']] : []),
       ['How do payments work?', ok
         ? `Payment is processed by Stripe over an encrypted connection. We never see or store your card details.${c.payment?.depositPercent < 100 ? ` A ${c.payment.depositPercent}% deposit is charged now; the balance is shown in your booking summary.` : ''}`
         : 'We will send you payment instructions when we confirm your request. Nothing is charged when you submit it.'],
@@ -285,7 +296,7 @@ const propertyParts = (c) => {
       address: { '@type': 'PostalAddress', streetAddress: c.address.street, addressLocality: c.address.city, addressRegion: c.address.region, addressCountry: c.address.country, ...(c.address.postalCode ? { postalCode: c.address.postalCode } : {}) },
       ...(coords?.lat ? { geo: { '@type': 'GeoCoordinates', latitude: coords.lat, longitude: coords.lng } } : {}),
       ...(images.some((i) => !i.placeholder) ? { image: images.filter((i) => !i.placeholder).map((i) => `${env.siteUrl}/images/${i.file}`) } : {}),
-      containsPlace: { '@type': 'Accommodation', additionalType: 'EntirePlace', numberOfBedrooms: p.bedrooms, numberOfBathroomsTotal: p.bathrooms,
+      containsPlace: { '@type': 'Accommodation', ...(p.entirePlace ? { additionalType: 'EntirePlace' } : {}), numberOfBedrooms: p.bedrooms, numberOfBathroomsTotal: p.bathrooms,
         ...(p.maxGuests ? { occupancy: { '@type': 'QuantitativeValue', maxValue: p.maxGuests } } : {}) },
     }),
     vars: {
@@ -296,8 +307,6 @@ const propertyParts = (c) => {
       mapSrc: coords?.lat && coords?.lng
         ? `https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 0.004},${coords.lat - 0.004},${coords.lng + 0.004},${coords.lat + 0.004}&layer=mapnik&marker=${coords.lat},${coords.lng}`
         : `https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=15&output=embed`,
-      mapsLink: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`,
-      directionsLink: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}&travelmode=walking`,
     },
   };
 };

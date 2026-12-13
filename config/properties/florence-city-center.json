@@ -2,11 +2,11 @@
   "slug": "florence-city-center",
   "order": 2,
   "city": "Florence",
-  "summary": "Entire 3-bedroom apartment with a private terrace and Duomo view, a 10-minute walk from the Duomo.",
+  "summary": "An apartment in the centre of Florence, booked direct with Renthouse.",
   "name": "Florence City Center",
-  "tagline": "Your own terrace, with the Duomo in view.",
+  "tagline": "Stay in the heart of Florence, book direct.",
   "address": {
-    "street": "Via Giuseppe Giusti 17",
+    "street": null,
     "postalCode": null,
     "city": "Florence",
     "region": "Tuscany",
@@ -14,10 +14,10 @@
   },
   "coordinates": null,
   "property": {
-    "bedrooms": 3,
-    "bathrooms": 1,
+    "bedrooms": null,
+    "bathrooms": null,
     "maxGuests": null,
-    "walkToDuomoMinutes": 10,
+    "walkToDuomoMinutes": null,
     "bedroomDetails": []
   },
   "rates": {
@@ -26,11 +26,90 @@
     "minNights": 1,
     "maxNights": 30,
     "cleaningFee": null,
-    "seasonal": [],
+    "seasonal": [
+      {
+        "from": "2026-12-13",
+        "to": "2026-12-16",
+        "nightly": 190
+      },
+      {
+        "from": "2026-12-17",
+        "to": "2026-12-17",
+        "nightly": 230
+      },
+      {
+        "from": "2026-12-18",
+        "to": "2026-12-19",
+        "nightly": 240
+      },
+      {
+        "from": "2026-12-20",
+        "to": "2026-12-20",
+        "nightly": 230
+      },
+      {
+        "from": "2026-12-21",
+        "to": "2026-12-24",
+        "nightly": 229
+      },
+      {
+        "from": "2026-12-25",
+        "to": "2026-12-28",
+        "nightly": 239
+      },
+      {
+        "from": "2026-12-29",
+        "to": "2026-12-30",
+        "nightly": 260
+      },
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-10",
+        "nightly": 165,
+        "weekend": 175
+      },
+      {
+        "from": "2027-01-15",
+        "to": "2027-01-21",
+        "nightly": 165,
+        "weekend": 175
+      },
+      {
+        "from": "2027-01-25",
+        "to": "2027-01-27",
+        "nightly": 165,
+        "weekend": 175
+      },
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-31",
+        "nightly": 165,
+        "weekend": 175
+      },
+      {
+        "from": "2027-02-01",
+        "to": "2027-02-04",
+        "nightly": 175,
+        "weekend": 185
+      },
+      {
+        "from": "2027-02-07",
+        "to": "2027-02-11",
+        "nightly": 175,
+        "weekend": 185
+      },
+      {
+        "from": "2027-02-16",
+        "to": "2027-02-28",
+        "nightly": 175,
+        "weekend": 185
+      }
+    ],
     "touristTax": {
-      "mode": null,
-      "perPersonPerNight": null,
-      "maxNights": null
+      "mode": "onsite",
+      "perPersonPerNight": 6,
+      "maxNights": 7,
+      "exemptUnderAge": 12
     },
     "bookingWindowDays": 540,
     "leadDays": 0
@@ -44,172 +123,34 @@
   },
   "images": [
     {
-      "file": "hallway.webp",
-      "small": "hallway-600.webp",
-      "og": "hallway.jpg",
-      "width": 1086,
-      "height": 1448,
-      "alt": "Warmly lit hallway with framed Florence prints, a floating console with white flowers, an olive tree and a jute runner",
-      "caption": "The entrance hallway",
-      "hero": true,
-      "area": "Entrance & hallway"
-    },
-    {
       "file": "coming-soon.webp",
       "small": "coming-soon-540.webp",
       "width": 1080,
       "height": 1350,
-      "alt": "Living room: photos coming soon",
+      "alt": "Florence City Center: photos coming soon",
       "caption": "Photos coming soon",
-      "area": "Living room",
-      "placeholder": true
-    },
-    {
-      "file": "coming-soon.webp",
-      "small": "coming-soon-540.webp",
-      "width": 1080,
-      "height": 1350,
-      "alt": "Kitchen: photos coming soon",
-      "caption": "Photos coming soon",
-      "area": "Kitchen",
-      "placeholder": true
-    },
-    {
-      "file": "coming-soon.webp",
-      "small": "coming-soon-540.webp",
-      "width": 1080,
-      "height": 1350,
-      "alt": "Bedroom 1: photos coming soon",
-      "caption": "Photos coming soon",
-      "area": "Bedroom 1",
-      "placeholder": true
-    },
-    {
-      "file": "coming-soon.webp",
-      "small": "coming-soon-540.webp",
-      "width": 1080,
-      "height": 1350,
-      "alt": "Bedroom 2: photos coming soon",
-      "caption": "Photos coming soon",
-      "area": "Bedroom 2",
-      "placeholder": true
-    },
-    {
-      "file": "coming-soon.webp",
-      "small": "coming-soon-540.webp",
-      "width": 1080,
-      "height": 1350,
-      "alt": "Bedroom 3: photos coming soon",
-      "caption": "Photos coming soon",
-      "area": "Bedroom 3",
-      "placeholder": true
-    },
-    {
-      "file": "coming-soon.webp",
-      "small": "coming-soon-540.webp",
-      "width": 1080,
-      "height": 1350,
-      "alt": "Bathroom: photos coming soon",
-      "caption": "Photos coming soon",
-      "area": "Bathroom",
-      "placeholder": true
-    },
-    {
-      "file": "coming-soon.webp",
-      "small": "coming-soon-540.webp",
-      "width": 1080,
-      "height": 1350,
-      "alt": "Terrace & Duomo view: photos coming soon",
-      "caption": "Photos coming soon",
-      "area": "Terrace & Duomo view",
+      "area": "The apartment",
       "placeholder": true
     }
   ],
   "photoAreas": [
-    "Living room",
-    "Kitchen",
-    "Bedroom 1",
-    "Bedroom 2",
-    "Bedroom 3",
-    "Bathroom",
-    "Terrace & Duomo view",
-    "Entrance & hallway"
+    "The apartment"
   ],
-  "nearby": [
-    {
-      "name": "Piazza del Duomo & Cathedral",
-      "minutes": 10,
-      "note": "Provided by the host"
-    },
-    {
-      "name": "Galleria dell'Accademia (David)",
-      "minutes": 10,
-      "note": "Approx., 0.9 km"
-    },
-    {
-      "name": "Great Synagogue of Florence",
-      "minutes": 5,
-      "note": "Approx., 0.5 km"
-    },
-    {
-      "name": "Piazza della Signoria",
-      "minutes": 15,
-      "note": "Approx., 1.3 km"
-    }
-  ],
-  "lead": "An entire three-bedroom apartment, yours alone. Step onto your private terrace for the Duomo view, then walk to the heart of Florence in about 10 minutes.",
+  "nearby": [],
+  "lead": "A Renthouse apartment in the centre of Florence. Book direct with us and talk to the owner, not a platform.",
   "highlights": [
-    "3 bedrooms",
-    "Entire apartment",
-    "Private terrace",
-    "10 min to the Duomo"
+    "Central Florence",
+    "Book direct"
   ],
   "description": [
-    "Florence City Center is an entire apartment rented to a single group at a time, so the space and the terrace are yours alone. Three bedrooms and a fully equipped kitchen make it easy to settle in, whether you are here for a long weekend or a longer stay, with a washing machine and dryer for the practical side of travel.",
-    "Step out onto the private terrace for a view of the Duomo, then walk into the centre in about 10 minutes and come home to a quiet street."
+    "Florence City Center is a Renthouse apartment in the centre of Florence. You book it directly with us: no platform in between, a clear price before you pay, and the owner on WhatsApp before and during your stay.",
+    "Photos and full details of the apartment are on their way. Until then, ask us anything and we will answer personally."
   ],
-  "amenities": [
-    {
-      "icon": "terrace",
-      "title": "Private terrace",
-      "sub": "With a view of the Duomo"
-    },
-    {
-      "icon": "key",
-      "title": "Entire apartment",
-      "sub": "Rented to one group only"
-    },
-    {
-      "icon": "bed",
-      "title": "3 bedrooms",
-      "sub": "Space for your whole group"
-    },
-    {
-      "icon": "bath",
-      "title": "1 bathroom"
-    },
-    {
-      "icon": "kitchen",
-      "title": "Fully equipped kitchen"
-    },
-    {
-      "icon": "wash",
-      "title": "Washing machine"
-    },
-    {
-      "icon": "dryer",
-      "title": "Dryer"
-    },
-    {
-      "icon": "quiet",
-      "title": "Quiet, central location",
-      "sub": "Walkable to the main sights and museums"
-    }
-  ],
-  "locationTitle": "Quiet, central, on foot to everything",
+  "amenities": [],
+  "locationTitle": "In the centre of Florence",
   "seo": {
-    "title": "Florence City Center | Renthouse",
-    "description": "Book direct: an entire 3-bedroom Florence apartment with a private terrace and Duomo view, a 10-minute walk from the Duomo. Live availability, transparent pricing, secure payment."
+    "title": "Florence City Center | Apartment in Central Florence | Renthouse",
+    "description": "Book direct with Renthouse: an apartment in the centre of Florence. Live availability, clear prices and secure payment."
   },
   "legal": {
     "cin": null,

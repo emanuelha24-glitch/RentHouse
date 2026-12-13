@@ -17,6 +17,7 @@ const ERRORS = {
   max_nights: 'Your stay is longer than the maximum we can take online. Please contact us.',
   past_date: 'Please choose a check-in date in the future.',
   too_far: 'Bookings are not open that far ahead yet.',
+  no_rate: 'These dates are not open for online booking yet. Message us on WhatsApp and we will help.',
   invalid_guests: 'Please check the number of guests.',
   invalid_name: 'Please enter your full name.',
   invalid_email: 'Please enter a valid email address.',
@@ -128,7 +129,7 @@ export function initBooking() {
     }
     if (q.touristTaxNote) {
       const t = q.touristTaxNote;
-      html += `<p class="quote__note">Local tourist tax of ${money(t.perPersonPerNight, q.currency)} per person per night${t.maxNights ? ` (up to ${t.maxNights} nights)` : ''} is paid at the apartment and is not included above.</p>`;
+      html += `<p class="quote__note">Local tourist tax of ${money(t.perPersonPerNight, q.currency)} per person per night${t.maxNights ? ` (up to ${t.maxNights} nights)` : ''} is paid at the apartment and is not included above.${t.exemptUnderAge ? ` Children under ${t.exemptUnderAge} are exempt.` : ''}</p>`;
     }
     el.quote.innerHTML = html;
   }

@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { env, paymentsReady } from './lib/env.mjs';
 import { company, properties, getProperty, whatsappUrl } from './lib/config.mjs';
 import { addDays, eachNight, todayIn, diffDays } from './lib/dates.mjs';
-import { bookingRules, buildQuote, pricingReady, validateStay, minNightsFor, findDiscount, normalizeCode } from './lib/pricing.mjs';
+import { bookingRules, buildQuote, pricingReady, validateStay, minNightsFor, findDiscount, normalizeCode, nightlyRate } from './lib/pricing.mjs';
 import * as store from './lib/store.mjs';
 import * as ical from './lib/ical.mjs';
 import * as stripe from './lib/stripe.mjs';
@@ -130,6 +130,8 @@ propertyRoute('GET', '/availability', async ({ res, c }) => {
   for (const r of store.occupied(c.slug)) {
     for (const night of eachNight(r.from > today ? r.from : today, r.to < end ? r.to : end)) blocked.add(night);
   }
+  // Nights with no published price cannot be booked online, so the calendar shows them as unavailable.
+  if (pricingReady(c)) for (const night of eachNight(today, end)) if (nightlyRate(c, night) === null) blocked.add(night);
   json(res, 200, {
     today, until,
     unavailableNights: [...blocked].sort(),

@@ -10,6 +10,7 @@ const REASONS = {
   max_nights: 'Stay too long to book online – contact us',
   invalid_guests: 'Too many guests for this apartment',
   too_far: 'Not open for booking yet',
+  no_rate: 'Not open online yet – message us',
   past_date: 'Please choose future dates',
   invalid_dates: 'Please check your dates',
 };

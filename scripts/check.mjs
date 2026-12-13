@@ -16,7 +16,7 @@ line(env.siteUrl.startsWith('https://'), 'Public HTTPS URL (SITE_URL)');
 
 for (const p of properties) {
   console.log(`\nPROPERTY ${p.name} (config/properties/${p.slug}.json)`);
-  line(pricingReady(p), 'Nightly rate (rates.baseNightly)');
+  line(pricingReady(p), 'Nightly prices (rates.seasonal or rates.baseNightly)');
   line(!!p.property?.maxGuests, 'Max guests (property.maxGuests)');
   line(!!(p.policies.checkIn && p.policies.checkOut), 'Check-in / check-out times (policies)');
   line(!!p.policies.cancellation, 'Cancellation policy (policies.cancellation)');
