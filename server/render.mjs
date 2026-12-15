@@ -167,7 +167,7 @@ const homeFaq = () => faqHtml([
   ['Why book direct instead of through a platform?', 'Booking with us directly means no platform service fee is added at checkout, and you deal with the people who manage your apartment from the first message to check-out.'],
   ['How do payments work?', 'Online payments are processed by Stripe over an encrypted connection. We never see or store your card details.'],
   ['Is there a city tax?', 'Yes. Florence charges a city tax of €6 per person per night, for up to 7 nights, and children under 12 are exempt. It is not included in the price and is paid on site.'],
-  ['What is the cancellation policy?', 'You can cancel until 1 day before check-in and receive a refund of everything you paid, minus the payment processing fee charged by Stripe, which we cannot recover. Cancellations after that are not refunded.'],
+  ['What is the cancellation policy?', 'Cancel up to 1 day before check-in for a refund of the amount paid, less the non-refundable payment processing fee. Cancellations made after that are non-refundable.'],
   ['Can I ask a question before booking?', 'Of course. Use the contact form, email or WhatsApp and we will reply personally.'],
   ['Where can I find check-in times, parking and house rules?', 'Each apartment has its own page with its facilities, location and frequently asked questions.'],
 ]);

@@ -106,7 +106,7 @@
     "checkIn": "From 15:00",
     "checkOut": "By 11:00",
     "parking": null,
-    "cancellation": "You can cancel until 1 day before check-in and receive a refund of everything you paid, minus the payment processing fee charged by Stripe, which we cannot recover. Cancellations after that are not refunded.",
+    "cancellation": "Cancel up to 1 day before check-in for a refund of the amount paid, less the non-refundable payment processing fee. Cancellations made after that are non-refundable.",
     "houseRules": null
   },
   "images": [
