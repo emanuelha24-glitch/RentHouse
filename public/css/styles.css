@@ -531,3 +531,39 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .loc-card__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .loc-card__apple { display: inline-flex; align-items: center; gap: 8px; }
 @media (max-width: 560px) { .loc-card { padding: 32px 24px 28px; } .loc-card__pin { top: 26px; right: 22px; width: 46px; height: 46px; } .loc-card__addr { padding-right: 56px; } }
+
+/* ===== Property hero: light beige instead of charcoal (charcoal kept for text and details) ===== */
+.hero--light { --hero-bg: radial-gradient(120% 100% at 0% 0%, #f4efe6 0%, #ebe4d6 55%, #e2d9c7 100%); }
+.hero--light .crumbs a, .hero--light .crumbs { color: inherit; }
+/* Applies on every screen when there is no photo, and on laptops beside the photo */
+.hero--light:not(.hero--photo) { background: var(--hero-bg); color: var(--ink); }
+.hero--light:not(.hero--photo) .lead { color: #4a4640; }
+.hero--light:not(.hero--photo) .hero__tag { color: var(--gold-d); }
+.hero--light:not(.hero--photo) .eyebrow { color: var(--gold-d); }
+.hero--light:not(.hero--photo) .hero__facts { color: #4a4640; }
+.hero--light:not(.hero--photo) .hero__facts li:not(:last-child)::after { color: var(--gold-d); }
+.hero--light:not(.hero--photo) .btn--glass { color: var(--ink); border-color: rgba(51,49,50,.55); background: rgba(255,255,255,.35); }
+.hero--light:not(.hero--photo) .btn--gold { background: var(--ink); color: #fff; box-shadow: 0 10px 26px -14px rgba(51,49,50,.8); }
+body:has(.hero--light:not(.hero--photo)) .site-header:not(.is-solid) { color: var(--ink); }
+body:has(.hero--light:not(.hero--photo)) .site-header:not(.is-solid) .brand__logo--light { display: none; }
+body:has(.hero--light:not(.hero--photo)) .site-header:not(.is-solid) .brand__logo--dark { display: block; }
+@media (min-width: 980px) {
+  .hero--light.hero--photo { background: var(--hero-bg); color: var(--ink); }
+  .hero--light.hero--photo .hero__veil { background: linear-gradient(90deg, rgba(226,217,199,.35) 0%, rgba(226,217,199,0) 14%); }
+  .hero--light.hero--photo .lead { color: #4a4640; }
+  .hero--light.hero--photo .hero__tag { color: var(--gold-d); }
+  .hero--light.hero--photo .eyebrow { color: var(--gold-d); }
+  .hero--light.hero--photo .hero__facts { color: #4a4640; }
+  .hero--light.hero--photo .hero__facts li:not(:last-child)::after { color: var(--gold-d); }
+  .hero--light.hero--photo .btn--glass { color: var(--ink); border-color: rgba(51,49,50,.55); background: rgba(255,255,255,.35); }
+  .hero--light.hero--photo .btn--gold { background: var(--ink); color: #fff; box-shadow: 0 10px 26px -14px rgba(51,49,50,.8); }
+  .hero--light.hero--photo .btn--gold:hover { background: #4a4744; }
+  body:has(.hero--light) .site-header:not(.is-solid) { color: var(--ink); }
+  body:has(.hero--light) .site-header:not(.is-solid) .brand__logo--light { display: none; }
+  body:has(.hero--light) .site-header:not(.is-solid) .brand__logo--dark { display: block; }
+  body:has(.hero--light) .site-header:not(.is-solid) .nav a { text-shadow: 0 0 12px rgba(255,255,255,.6); }
+}
+.hero--light:not(.hero--photo) .hero__veil { display: none; }
+.hero--light:not(.hero--photo) .hero__in { text-shadow: none; }
+.hero--light:not(.hero--photo) .crumbs, .hero--light:not(.hero--photo) .crumbs [aria-current] { color: var(--ink); }
+@media (min-width: 980px) { .hero--light.hero--photo .crumbs, .hero--light.hero--photo .crumbs [aria-current] { color: var(--ink); } }

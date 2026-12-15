@@ -311,7 +311,7 @@ const propertyParts = (c) => {
       slug: c.slug, name: c.name, tagline: c.tagline, lead: c.lead || c.summary, city: c.city || c.address.city, addressLine: addr,
       seoTitle: c.seo.title || `${c.name} | ${brand.name}`, seoDescription: c.seo.description || c.summary,
       canonical: `${env.siteUrl}/properties/${c.slug}`, locationTitle: c.locationTitle || `Where you will stay in ${c.city || c.address.city}`,
-      heroClass: hero ? 'hero hero--photo' : 'hero',
+      heroClass: hero ? 'hero hero--light hero--photo' : 'hero hero--light',
     },
   };
 };
