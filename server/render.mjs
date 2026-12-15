@@ -166,6 +166,8 @@ const homeFaq = () => faqHtml([
   ['How do I book?', 'Enter your dates and number of guests in the search at the top of the page, choose an apartment that is available, then confirm your stay on its page. You see the full price before you book.'],
   ['Why book direct instead of through a platform?', 'Booking with us directly means no platform service fee is added at checkout, and you deal with the people who manage your apartment from the first message to check-out.'],
   ['How do payments work?', 'Online payments are processed by Stripe over an encrypted connection. We never see or store your card details.'],
+  ['Is there a city tax?', 'Yes. Florence charges a city tax of €6 per person per night, for up to 7 nights, and children under 12 are exempt. It is not included in the price and is paid on site.'],
+  ['What is the cancellation policy?', 'You can cancel until 1 day before check-in and receive a refund of everything you paid, minus the payment processing fee charged by Stripe, which we cannot recover. Cancellations after that are not refunded.'],
   ['Can I ask a question before booking?', 'Of course. Use the contact form, email or WhatsApp and we will reply personally.'],
   ['Where can I find check-in times, parking and house rules?', 'Each apartment has its own page with its facilities, location and frequently asked questions.'],
 ]);
@@ -287,6 +289,7 @@ const propertyParts = (c) => {
         ? `Check-in: ${pol.checkIn || 'to be confirmed'}. Check-out: ${pol.checkOut || 'to be confirmed'}. Need something different? Message us and we will do our best.`
         : 'Check-in and check-out times are confirmed with your booking. If you would like an earlier arrival or later departure, just ask us.'],
       ['Is there parking?', pol.parking || 'Parking options depend on the area, so please ask us before you travel and we will advise on the best option for your plans.'],
+      ...(c.rates?.touristTax?.perPersonPerNight ? [['Is there a city tax?', `Yes. The city tax is €${c.rates.touristTax.perPersonPerNight} per person per night${c.rates.touristTax.maxNights ? `, for up to ${c.rates.touristTax.maxNights} nights` : ''}${c.rates.touristTax.exemptUnderAge ? `, and children under ${c.rates.touristTax.exemptUnderAge} are exempt` : ''}. It is not included in the price and is paid on site.`]] : []),,
       ...(p.entirePlace ? [['Will I share the apartment with other guests?', 'No. The apartment is rented exclusively to one group at a time.']] : []),
       ['How do payments work?', ok
         ? `Payment is processed by Stripe over an encrypted connection. We never see or store your card details.${c.payment?.depositPercent < 100 ? ` A ${c.payment.depositPercent}% deposit is charged now; the balance is shown in your booking summary.` : ''}`
