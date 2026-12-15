@@ -1,5 +1,5 @@
 import { initConsent } from './consent.js';
-import { initHeader, initReveal, initStickyCta, initLightbox, initMap, initContactForm } from './ui.js';
+import { initHeader, initReveal, initStickyCta, initLightbox, initContactForm } from './ui.js';
 import { initBooking } from './booking.js';
 import { initSearch } from './search.js';
 import { initPhotoTour } from './photo-tour.js';
@@ -14,7 +14,6 @@ initHeader();
 initReveal();
 initStickyCta();
 initLightbox();
-initMap();
 initContactForm();
 initSearch();
 initPhotoTour();

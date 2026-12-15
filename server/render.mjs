@@ -260,14 +260,22 @@ const propertyParts = (c) => {
     registration: [c.legal?.cin && `CIN ${c.legal.cin}`, c.legal?.cir && `CIR ${c.legal.cir}`].filter(Boolean).map((t) => `<p class="fine">${esc(t)}</p>`).join(''),
     gallery: galleryPreview(c, images.filter((i) => !i.placeholder), images),
     photoTour: photoTour(c, images),
-    nearbyBlock: c.nearby?.length
-      ? `<h3 class="serif">Walking distances</h3><ul class="nearby">${c.nearby.map((n) => `<li><span class="nb__name">${esc(n.name)}${n.note ? `<small>${esc(n.note)}</small>` : ''}</span><span class="nb__time">${esc(n.minutes)} min</span></li>`).join('')}</ul>
-        <p class="fine">Approximate walking times from the apartment.</p>`
-      : '<p class="muted">Full location details for this apartment are coming soon. Ask us anything on WhatsApp.</p>',
-    mapButtons: c.address.street
-      ? `<div class="btn-row"><a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(addr)}&amp;travelmode=walking" target="_blank" rel="noopener">Walking directions</a>
-        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(addr)}" target="_blank" rel="noopener">Open in Maps</a></div>`
-      : '',
+    locCard: (() => {
+      const q = encodeURIComponent(addr);
+      const pin = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+      const apple = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.8s-2.6-1-2.6-4.3ZM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg>';
+      const street = c.address.street;
+      return `<div class="loc-card reveal">
+        <div class="loc-card__pin">${pin}</div>
+        <p class="loc-card__eyebrow">The address</p>
+        <p class="loc-card__addr serif">${esc(street || 'Central Florence')}</p>
+        <p class="loc-card__city">${esc(street ? [c.address.city, c.address.region].filter(Boolean).join(', ') : 'Full address coming soon')}</p>
+        ${street ? `<div class="loc-card__btns">
+          <a class="btn btn--dark loc-card__apple" href="https://maps.apple.com/?daddr=${q}&amp;dirflg=w" target="_blank" rel="noopener">${apple} Open in Apple Maps</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=${q}&amp;travelmode=walking" target="_blank" rel="noopener">Google Maps</a>
+        </div>` : ''}
+      </div>`;
+    })(),
     reviews: c.reviews?.length ? reviewCards(c.reviews) : `<div class="reviews-empty card"><p class="serif">Guest reviews will appear here.</p>
       <p class="muted">We only publish genuine reviews from guests who stayed with us. Have a question before you book? We are happy to answer it directly.</p>
       <a class="btn btn--ghost" href="#contact">Ask us anything</a></div>`,
@@ -304,9 +312,6 @@ const propertyParts = (c) => {
       seoTitle: c.seo.title || `${c.name} | ${brand.name}`, seoDescription: c.seo.description || c.summary,
       canonical: `${env.siteUrl}/properties/${c.slug}`, locationTitle: c.locationTitle || `Where you will stay in ${c.city || c.address.city}`,
       heroClass: hero ? 'hero hero--photo' : 'hero',
-      mapSrc: coords?.lat && coords?.lng
-        ? `https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 0.004},${coords.lat - 0.004},${coords.lng + 0.004},${coords.lat + 0.004}&layer=mapnik&marker=${coords.lat},${coords.lng}`
-        : `https://www.google.com/maps?q=${encodeURIComponent(addr)}&z=15&output=embed`,
     },
   };
 };

@@ -26,10 +26,9 @@ function openBanner(focus = false) {
   box.setAttribute('aria-labelledby', 'consent-title');
   box.innerHTML = `
     <h2 id="consent-title">Your privacy</h2>
-    <p>We do not use advertising or analytics cookies. One optional feature, the interactive map, loads content from a third party (Google or OpenStreetMap), which can receive your IP address. See our <a href="/privacy">Privacy Policy</a>.</p>
+    <p>This website does not use advertising, analytics or other optional cookies. Map buttons open Apple Maps or Google Maps only when you tap them. See our <a href="/privacy">Privacy Policy</a>.</p>
     <div class="consent__opts" hidden>
       <label><input type="checkbox" checked disabled><span><strong>Necessary</strong><br>Remembers this choice. Always on.</span></label>
-      <label><input type="checkbox" id="consent-maps"><span><strong>Interactive map</strong><br>Loads an embedded map from a third party.</span></label>
     </div>
     <div class="consent__btns">
       <button type="button" class="btn btn--dark" data-act="reject">Reject optional</button>
@@ -37,7 +36,6 @@ function openBanner(focus = false) {
       <button type="button" class="btn btn--dark" data-act="accept">Accept all</button>
     </div>`;
   document.body.append(box);
-  $('#consent-maps', box).checked = state.maps;
   box.addEventListener('click', (e) => {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (!act) return;
@@ -46,13 +44,13 @@ function openBanner(focus = false) {
     else if (act === 'custom') {
       const opts = $('.consent__opts', box);
       if (opts.hidden) { opts.hidden = false; e.target.textContent = 'Save choices'; }
-      else { setConsent({ maps: $('#consent-maps', box).checked }); closeBanner(); }
+      else { setConsent({}); closeBanner(); }
     }
   });
   if (focus) $('[data-act="reject"]', box).focus();
 }
 
 export function initConsent() {
-  if (!state.decided) openBanner();
+  // No optional cookies or third-party embeds at the moment, so no banner on arrival.
   document.addEventListener('click', (e) => { if (e.target.closest('[data-open-consent]')) openBanner(true); });
 }

@@ -149,19 +149,7 @@
   <div class="wrap">
     <header class="section__head reveal"><p class="eyebrow eyebrow--dark">Location</p><h2 id="loc-title">{{locationTitle}}</h2>
       <p class="muted">{{addressLine}}</p></header>
-    <div class="split split--loc">
-      <div class="map card reveal" id="map" data-src="{{mapSrc}}">
-        <div class="map__ph">
-          <p class="serif">Interactive map</p>
-          <p class="muted">Loading the map contacts a third-party provider, so we ask first.</p>
-          <button type="button" class="btn btn--dark" id="load-map">Load map</button>
-        </div>
-      </div>
-      <div class="reveal">
-        {{{nearbyBlock}}}
-        {{{mapButtons}}}
-      </div>
-    </div>
+    {{{locCard}}}
   </div>
 </section>
 
