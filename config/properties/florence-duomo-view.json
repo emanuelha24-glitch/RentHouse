@@ -282,6 +282,6 @@
     "cin": null,
     "cir": null
   },
-  "icalImports": [],
+  "icalImports": [{ "name": "booking", "urlEnv": "ICAL_DUOMO_BOOKING" }],
   "reviews": []
 }

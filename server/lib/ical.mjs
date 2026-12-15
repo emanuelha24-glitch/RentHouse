@@ -80,7 +80,11 @@ async function syncOne({ pid, name, url }) {
 }
 
 // Import feeds come from each property's "icalImports": [{ "name": "airbnb", "url": "…" }].
-const feeds = () => properties.flatMap((p) => (p.icalImports || []).filter((f) => f.name && f.url).map((f) => ({ pid: p.slug, ...f })));
+// A feed may give "url" directly, or "urlEnv": the NAME of an environment variable holding the private link
+// (so secret calendar links never go into the public repository).
+const feeds = () => properties.flatMap((p) => (p.icalImports || [])
+  .map((f) => ({ pid: p.slug, name: f.name, url: f.url || (f.urlEnv && process.env[f.urlEnv]) || '' }))
+  .filter((f) => f.name && f.url));
 
 let lastSync = 0;
 let inflight = null;
