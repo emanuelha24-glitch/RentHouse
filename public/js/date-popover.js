@@ -5,7 +5,17 @@ import { DateRangePicker, addDays, shortDate } from './calendar.js';
 
 const DESKTOP = '(min-width: 720px) and (pointer: fine)';
 
-export function enhanceDates(form, { checkIn, checkOut, today }) {
+// Availability + nightly prices per property, loaded once per page view.
+const cache = new Map();
+const loadAvail = (slug) => {
+  if (!cache.has(slug)) {
+    cache.set(slug, fetch(`/api/properties/${encodeURIComponent(slug)}/availability`, { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  return cache.get(slug);
+};
+
+export function enhanceDates(form, { checkIn, checkOut, today, slugs = [], selected = () => '' }) {
   if (!window.matchMedia(DESKTOP).matches) return { sync() {} };
 
   const fields = [checkIn, checkOut].map((input, i) => {
@@ -37,6 +47,7 @@ export function enhanceDates(form, { checkIn, checkOut, today }) {
       <p class="date-pop__title">Select your dates</p>
       <p class="date-pop__sum" aria-live="polite"></p>
     </div>
+    <p class="date-pop__note" hidden>Lowest price per night across our apartments.</p>
     <div class="calendar date-pop__cal"></div>
     <div class="date-pop__foot">
       <p class="date-pop__hint" role="status"></p>
@@ -61,7 +72,32 @@ export function enhanceDates(form, { checkIn, checkOut, today }) {
     },
     onHint: (t) => { hint.textContent = t; },
   });
-  picker.setData({ today, until: addDays(today, 540), unavailable: new Set(), minNights: 1, maxNights: 60, seasonal: [] });
+  const base = { today, until: addDays(today, 540), unavailable: new Set(), minNights: 1, maxNights: 60, seasonal: [], prices: {} };
+  picker.setData(base);
+  const note = $('.date-pop__note', pop);
+
+  // Show nightly prices under each date: the chosen property's own prices and booked nights,
+  // or with "All properties" the lowest price per night (a night is shown as booked only when every property is booked).
+  let loadId = 0;
+  async function loadPrices() {
+    const slug = selected();
+    const want = slug ? [slug] : slugs;
+    const id = ++loadId;
+    const list = (await Promise.all(want.map(loadAvail))).filter(Boolean);
+    if (id !== loadId || !list.length) return;
+    const prices = {};
+    for (const a of list) for (const [d, p] of Object.entries(a.prices || {})) if (!(prices[d] <= p)) prices[d] = p;
+    const busySets = list.map((a) => new Set(a.unavailableNights || []));
+    const unavailable = new Set([...busySets[0]].filter((d) => busySets.every((s) => s.has(d))));
+    const until = list.map((a) => a.until).sort().at(-1) || base.until;
+    note.hidden = Boolean(slug) || list.length < 2 || !Object.keys(prices).length;
+    picker.setData({ ...base, until, unavailable, prices,
+      minNights: slug ? list[0].rules?.minNights || 1 : 1,
+      maxNights: slug ? list[0].rules?.maxNights || 60 : 60,
+      seasonal: slug ? list[0].seasonalMinNights || [] : [] });
+  }
+  form.addEventListener('change', (e) => { if (e.target.name === 'property') loadPrices(); });
+  loadPrices();
 
   function sync() {
     const ci = checkIn.value, co = checkOut.value;

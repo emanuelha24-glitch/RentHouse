@@ -512,3 +512,5 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .day__p { font: 500 .62rem/1 var(--sans); color: var(--muted); letter-spacing: 0; }
 .day.is-start .day__p, .day.is-end .day__p { color: rgba(255,255,255,.8); }
 .day.is-today::after { bottom: auto; top: 4px; }
+
+.date-pop__note { margin: -4px 0 10px; font-size: .78rem; color: var(--muted); text-align: center; }

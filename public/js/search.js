@@ -37,7 +37,11 @@ export function initSearch() {
   });
 
   // Desktop: the site's own two-month calendar instead of the browser's date picker.
-  const dates = enhanceDates(form, { checkIn, checkOut, today });
+  const dates = enhanceDates(form, {
+    checkIn, checkOut, today,
+    slugs: $$('input[name="property"]', form).map((r) => r.value).filter(Boolean),
+    selected: () => $$('input[name="property"]', form).find((r) => r.checked)?.value || '',
+  });
 
   // ---- Property picker ----
   const pField = $('.search__f--p', form), pBtn = $('#prop-btn'), pPanel = $('#prop-panel'), pValue = $('#prop-value');
